@@ -22,45 +22,59 @@ GREEN NEPAL is a website that answers climate questions about Nepal, and shows l
 * **Warnings don't reach the driver:** Rain forecasts and river alerts exist, but travelers rarely see them matched to the road they are about to take.
 * **A warmer climate makes it worse:** Warmer air holds about 7% more water per degree, so storms drop more rain on the same steep slopes.
 
-## What You Can Do
-The site has three views: **Home**, **Dashboard** and **Places**.
+## Features
 
-### Watch MargSafe handle a real storm
-Press **Watch MargSafe in a storm** on the Home page. In about a minute it plays real hourly rain from September 2026:
+**MargSafe, the road AI**
+* Finds the road with the lowest predicted storm risk
+* Scores 32 highway sections (2,403 km) for landslides and floods
+* Shows the reasons behind every score
+* Marks reported closures separately, with sources
+* Says when to wait, or not to travel
+* Simulates the drive, and reacts when a road is blocked
+* Plays a one-minute demo of the real September 2026 storm
+* Replays the September 2024 storm too
 
-1. A normal trip from Kathmandu to Narayanghat, with a predicted risk of 7 out of 100.
-2. The storm arrives and the predicted risk on the fastest road climbs to 76.
-3. MargSafe switches to the Kulekhani road on its own. Its risk is 34, for 20 more minutes of driving.
-4. The closures that were really reported appear on the map, with sources.
-5. In the September 2024 storm no road passes the check, so it says do not travel.
+**Ask a question**
+* Answers climate questions in plain words
+* Covers 7 topics and recognizes 124 places in Nepal
+* Gives causes, effects and solutions
+* Finds related studies live, with links
 
-### Ask a question
-* Type a question in plain words, such as "Why are springs drying up in Tansen?", or pick one of seven starter topics.
-* Get a direct answer, how the problem happens, what it leads to, and solutions for this week, this year and government.
-* Name almost any district, town, river or highway in Nepal. The answer shows which topic and place it understood, and why.
-* See quotes from related studies, found live and linked to their sources.
+**Air quality**
+* Live AQI for 14 places, with health advice
+* 24-hour forecast with the cleanest daylight hours
+* Monthly averages for 2026
+* Color-coded AQI map
 
-### Check the air
-* See the live air quality index (AQI) for 14 places, with health advice.
-* Use the 24-hour PM2.5 forecast to find the cleanest daylight hours.
-* See the average PM2.5 for each month of 2026 so far.
-* Compare places on a color-coded map.
+**Explore Nepal**
+* 3D globe and relief map
+* Place reports with six tabs: Causes, Impacts, Past, Now, Future and Act
+* Climate record from 2011 to November 2026
+* Warming slider, up to +4°C
+* Quiz on your own risk
 
-### Plan a safer trip with MargSafe
-* 32 highway sections (2,403 km) are scored for landslide and flood risk at the hour you would reach each one.
-* Choose a start, a destination, a day and an hour. The dashboard, the map, the answer and the place reports all follow the same trip.
-* MargSafe compares the fastest route with the lowest-risk one, and tells you when it is better to wait.
-* Use live weather, or replay the September 2024 and September 2026 storms.
-* A chart shows how the risk changes with the hour you leave.
-* Press **Drive it** to simulate the trip, then **Block road ahead** to see it reroute, turn back or shelter.
+**Everywhere**
+* One trip stays in sync on every screen
+* Share a summary or print a report
+* Works on phones and tablets
 
-### Explore a place
-* Turn a 3D globe, then fly to a relief map of Nepal.
-* Open a place report with six tabs: Causes, Impacts, Past, Now, Future and Act.
-* Add up to 4°C of warming to see the snow line climb and the 2024 storm hit harder.
-* See the climate record from 2011 to November 2026.
-* Take a four-question quiz on how exposed you are. Your answers stay on your device.
-* Share a summary or print a report.
+## Screenshots
+
+| Home | Dashboard |
+|---|---|
+| ![Home page with the 3D globe](screenshots/home.jpg) | ![Dashboard with the question box and trip form](screenshots/dashboard.jpg) |
+| **MargSafe changes the road** | **Reported closures in white** |
+| ![MargSafe choosing the Kulekhani road in the 2026 storm](screenshots/margsafe-storm.jpg) | ![Map with closed roads in white](screenshots/road-closures.jpg) |
+| **Air quality** | **AQI map** |
+| ![Air quality panel](screenshots/air-quality.jpg) | ![Map of Nepal with AQI numbers](screenshots/aqi-map.jpg) |
+
+| Answer | Why this score | Phone |
+|---|---|---|
+| ![Answer to a question about landslides in Ilam](screenshots/answer.jpg) | ![Reasons behind a risk score](screenshots/why-this-score.jpg) | ![Storm demo on a phone](screenshots/phone.jpg) |
+
+**Place report with the warming slider**
+
+![Place report for Khumbu at +2°C](screenshots/place-report.jpg)
 
 ## How to Run It
 Open the [live site](https://biwanshrestha.github.io/team-nova/), or run it on your own computer:
