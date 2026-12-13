@@ -4,6 +4,8 @@
 
 GREEN NEPAL is a website that answers climate questions about Nepal, shows live air quality, and finds the road most likely to stay open. It runs from a single HTML file, with no server and no API key.
 
+**Live site: [biwanshrestha.github.io/team-nova](https://biwanshrestha.github.io/team-nova/)**
+
 ## Team
 **Team Nova** (Team 34)
 
@@ -46,6 +48,8 @@ The site has three views: **Home**, **Dashboard** and **Places**.
 * Share a summary or print a report.
 
 ## How to Run It
+Open the [live site](https://biwanshrestha.github.io/team-nova/), or run it on your own computer:
+
 1. Download or clone this repository.
 2. Double-click `index.html` to open it in any modern browser.
 
