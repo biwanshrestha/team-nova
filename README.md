@@ -6,6 +6,8 @@ GREEN NEPAL is a website that answers climate questions about Nepal, and shows l
 
 **Live site: [biwanshrestha.github.io/team-nova](https://biwanshrestha.github.io/team-nova/)**
 
+**Demo video: [Watch on Google Drive](https://drive.google.com/file/d/1SVbwauMdBTfzW39dfEAKQR_q_Mbm5cIP/view?usp=sharing)**
+
 ## Team
 **Team Nova** (Team 34)
 
