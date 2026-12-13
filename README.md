@@ -1,7 +1,10 @@
-# team-nova
-# SafeWay
+# GREEN NEPAL
 
-> Google Maps optimizes for speed. SafeWay optimizes for survival.
+> Google Maps optimizes for speed. MargSafe optimizes for survival.
+
+GREEN NEPAL is a website that answers climate questions about Nepal, shows live air quality, and finds the road most likely to stay open. It runs from a single HTML file, with no server and no API key.
+
+Built by team-nova.
 
 ## The Problem
 * **Maps choose speed over safety:** Navigation apps send drivers down the shortest road, even when the slope above it is about to fail.
@@ -10,23 +13,59 @@
 * **Warnings don't reach the driver:** Rain forecasts and river alerts exist, but travelers rarely see them matched to the road they are about to take.
 * **A warmer climate makes it worse:** Warmer air holds about 7% more water per degree, so storms drop more rain on the same steep slopes.
 
-## What it does
-Every monsoon, heavy rain triggers landslides and flash floods along Nepal's main highways, stranding drivers for hours or putting lives at risk. Standard navigation apps still send people down the shortest route—even when a river gorge or steep hillside is about to give way.
+## What You Can Do
+The site has three views: **Home**, **Dashboard** and **Places**.
 
-**SafeWay** scores landslide and flood risk across Nepal's highway corridors in real time and automatically suggests a safer open route before a roadblock traps travelers.
+### Ask a question
+* Type a question in plain words, such as "Why are springs drying up in Tansen?", or pick one of seven starter topics.
+* Get a direct answer, how the problem happens, what it leads to, and solutions for this week, this year and government.
+* See quotes from related studies, found live and linked to their sources.
 
-## Features
-* **Route Risk Scoring (0–100):** Compares the fastest route against safer alternate corridors—for example, Kathmandu → Pokhara (Prithvi Highway vs. the Dhading–Gorkha–Damauli ridge route) and Kathmandu → Narayangadh/Chitwan (Mugling river gorge vs. Kanti Lokpath–Hetauda).
-* **Heavy Monsoon Simulation:** A one-click stress test showing how intense rain spikes risk along dangerous stretches like Kurintar–Mugling and Simaltal, switching the recommended route automatically.
-* **AI Corridor Briefing:** Explains in plain language why a stretch of road is risky right now and what route to take instead.
-* **Interactive Map:** Dark-mode map built with Leaflet.js showing color-coded routes and specific hazard hotspots.
+### Check the air
+* See the live air quality index (AQI) for 14 places, with health advice.
+* Use the 24-hour PM2.5 forecast to find the cleanest daylight hours.
+* Compare places on a color-coded map.
 
-## Built With
-* HTML5 & Tailwind CSS
-* JavaScript
-* Leaflet.js & OpenStreetMap
-* Claude.ai
+### Plan a safer trip with MargSafe
+* 32 highway sections (2,403 km) are scored for landslide and flood risk at the hour you would reach each one.
+* MargSafe compares the fastest route with the safest one, and tells you when it is better to wait.
+* Use live weather, or replay the September 2024 storm.
+* Press **Drive it** to simulate the trip, then **Block road ahead** to see it reroute, turn back or shelter.
+
+### Explore a place
+* Turn a 3D globe, then fly to a relief map of Nepal.
+* Open a place report with six tabs: Causes, Impacts, Past, Now, Future and Act.
+* Add up to 4°C of warming to see the snow line climb and the 2024 storm hit harder.
+* Take a four-question quiz on how exposed you are. Your answers stay on your device.
+* Share a summary or print a report.
 
 ## How to Run It
 1. Download or clone this repository.
-2. Double-click `index.html` to open it in any browser
+2. Double-click `index.html` to open it in any modern browser.
+
+You need an internet connection for the 3D globe, live weather, air quality and studies.
+
+**Try this:** in Places, choose **Sept 2024 storm** in MargSafe, set Kathmandu to Narayanghat, and move the departure to 27 Sept, 08:00. MargSafe picks the Kulekhani road, which takes 20 minutes longer but avoids the high-risk Mugling road.
+
+## How MargSafe Scores a Road
+The landslide check uses a published rainfall threshold for the Himalaya, `I = 73.90 × D^-0.79` (Dahal and Hasegawa, 2008), where `I` is rain in mm per hour and `D` is the duration in hours. The score also takes in the steepness of the slope and the distance to the river.
+
+## Data Sources
+| Data | Source |
+|---|---|
+| Weather forecast and air quality | [Open-Meteo](https://open-meteo.com/) (air quality from the Copernicus model) |
+| 15 years of climate history | ERA5 through Open-Meteo, with a saved NASA POWER record as backup |
+| Studies | [Europe PMC](https://europepmc.org/), [OpenAlex](https://openalex.org/), [Crossref](https://www.crossref.org/) and Wikipedia |
+| Road shapes | © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors |
+
+## Limits
+* **This is a prototype, not an official warning.** Check with the Department of Roads, the police or the weather office before you travel.
+* Air quality comes from a computer model, not street sensors. A street or deep valley can be worse than the number shown.
+* Explanations and solutions come from 25 guides written in advance, so some questions have no match.
+* Study quotes are picked automatically. Open the source before relying on one.
+* Warming views are scenarios, not forecasts.
+
+## Built With
+* HTML, CSS and JavaScript
+* [Three.js](https://threejs.org/)
+* Claude.ai
