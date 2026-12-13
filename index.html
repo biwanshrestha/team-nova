@@ -240,6 +240,48 @@ ul.do li::before{content:"";position:absolute;left:2px;top:17px;width:13px;heigh
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #conf{position:fixed;inset:0;z-index:70;pointer-events:none;width:100%;height:100%}
 
+/* answer */
+body[data-view=dashboard] header{background:linear-gradient(var(--bg) 62%,transparent)}
+#drawer{outline:none}
+#aScroll .dh{padding-right:66px}#aScroll .dh h2{font-size:28px;line-height:1.08}
+.ans{padding:8px 22px 28px}
+.ans p{color:#c9d9ce;font-size:15.5px}.ans p+p{margin-top:10px}
+.ans .lead{font-size:18.5px;line-height:1.5;color:var(--ink);margin-top:8px}
+.ans .here+.lead{margin-top:20px}
+.ans h3{font-size:20px;margin:30px 0 8px}.ans .here{margin-top:18px}.ans .here h3{margin-top:0}
+.ans h4{font:600 14.5px/1.3 var(--body);color:var(--green);letter-spacing:0;margin-top:18px}
+.ans .it{padding:11px 0}.ans h5{font:600 16px/1.3 var(--head);letter-spacing:-.01em;margin-bottom:3px}
+.chain{list-style:none;padding:0;counter-reset:c;margin-top:12px}
+.chain li{counter-increment:c;position:relative;padding:3px 0 18px 42px;font-size:15.5px;line-height:1.45;min-height:44px}
+.chain li::before{content:counter(c);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:#1c3a29;color:var(--green);font:600 14px/1 var(--head);z-index:1}
+.chain li:not(:last-child)::after{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:#1c3a29}
+.st{padding:13px 0;border-bottom:1px solid var(--line)}.st q{display:block;font-size:15.5px;line-height:1.48;color:var(--ink)}
+.st a{display:block;font-size:14px;line-height:1.4;margin-top:7px;overflow-wrap:anywhere}.st small{color:var(--mute);font-size:13px}
+.wait{animation:tw2 1.6s ease-in-out infinite alternate}@keyframes tw2{from{opacity:.55}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{text-align:left;font-size:14.5px;line-height:1.3;font-weight:500;padding:11px 14px;border:1px solid var(--line-2);border-radius:11px;background:var(--glass-2);transition:.2s}
+.chips button:hover{background:rgba(168,238,144,.16);border-color:var(--green)}
+body.ans #openAns{display:none}
+.hint{color:var(--mute);font-size:15px;max-width:74ch}
+
+/* air quality */
+#air{margin-top:38px;padding:30px;display:grid;grid-template-columns:1fr 1.05fr;gap:10px 48px}
+#air>.fine{grid-column:1/-1}#air h2{font-size:clamp(24px,2.5vw,34px);margin-bottom:14px}#air h3{font-size:16.5px;margin:22px 0 4px}#air .aR h3{margin-top:8px}
+.aqn{display:flex;gap:15px;align-items:center;margin:16px 0 10px}
+.aqn>b{font:700 36px/1 var(--head);letter-spacing:-.04em;color:#0b1913;border-radius:14px;padding:15px 14px;min-width:84px;text-align:center}
+.aqn strong{display:block;font:600 20px/1.15 var(--head);letter-spacing:-.02em}.aqn span{font-size:14px;color:var(--mute);display:block;margin-top:4px}
+.best{font-size:15px;margin-top:8px}.pm rect:hover{fill:rgba(234,245,236,.08)}
+.mini{font:600 15px/1.3 var(--body);margin-top:16px;letter-spacing:0}
+.rows{display:grid;margin-top:8px}
+.rows button{display:grid;grid-template-columns:minmax(0,8.6em) 4.4em 1fr 2.4em;gap:10px;align-items:center;text-align:left;padding:5px 9px;border-radius:8px;font-size:14.5px;line-height:1.35}
+.rows button:hover{background:var(--glass-2)}.rows button[aria-pressed=true]{background:rgba(168,238,144,.13)}
+.rows em{font-style:normal;color:var(--mute);font-size:13px;text-align:right}.rows i{height:9px;border-radius:3px;background:#14241c;overflow:hidden}.rows u{display:block;height:100%;border-radius:0 4px 4px 0}
+.rows b{font-weight:600;text-align:right}#aMap{margin-top:16px}
+.aqb{display:inline-block;color:#0b1913;border-radius:5px;padding:3px 5px;margin:-4px -4px -4px 8px;font:700 12px/1 var(--head)}
+.aqp{position:absolute;left:0;top:0;pointer-events:auto;color:#0b1913;font:700 12.5px/1 var(--head);padding:6px 7px;border-radius:7px;border:2px solid #0b1913;transition:opacity .25s}
+.mk{z-index:1}.aqp.off{opacity:0;pointer-events:none;visibility:hidden}
+#aqBtn[aria-pressed=true]{background:var(--green);color:var(--on-green)}
+
 @media(max-width:1239px){
   #marg{transform:translateX(calc(-100% - 40px));visibility:hidden;transition:transform .5s var(--ease),visibility .5s}
   body.marg #places.on #marg{transform:none;visibility:visible}
@@ -251,7 +293,7 @@ ul.do li::before{content:"";position:absolute;left:2px;top:17px;width:13px;heigh
 @media(max-width:1080px){
   #ridge{grid-template-columns:repeat(4,1fr)}.tc{height:230px;border-bottom:1px solid var(--line)}
   .tc:last-child{grid-column:span 2}
-  #trip{grid-template-columns:1fr}
+  #trip,#air{grid-template-columns:1fr}
 }
 @media(max-width:760px){
   :root{--top:60px}
@@ -262,7 +304,9 @@ ul.do li::before{content:"";position:absolute;left:2px;top:17px;width:13px;heigh
   #ask{flex-direction:column}#ask .btn{width:100%}#ask input{flex:none;font-size:17px}
   #ridge{grid-template-columns:1fr 1fr}.tc{height:204px;padding:15px 14px}.tc h3{font-size:17px}.tc em{font-size:13.5px}
   #strip{grid-template-columns:1fr auto;gap:10px 16px}.road{grid-column:1/-1;grid-row:2}
-  #trip{padding:20px}
+  #trip,#air{padding:20px}.rows button{padding:7px 4px;gap:8px;grid-template-columns:minmax(0,7.6em) 4em 1fr 2.2em}
+  #aScroll .dh h2{font-size:25px}.ans{padding:6px 18px 26px}.ans .lead{font-size:17.5px}
+  #tools{gap:6px!important}#tools .btn{padding:0 10px;font-size:13.5px}
   #busy .in{grid-template-columns:1fr;gap:22px}#busy svg{width:96px;height:96px}
   #cards,body.marg #cards,body.drawer #cards{left:12px;right:12px;gap:8px;bottom:calc(14px + var(--sb))}
   .lc{padding:11px 11px}.lc b{font-size:14.5px}.lc small{font-size:12px}
@@ -273,7 +317,7 @@ ul.do li::before{content:"";position:absolute;left:2px;top:17px;width:13px;heigh
   .pic{height:150px}.dh{padding:16px 18px 4px}#panel{padding:18px 18px 26px}
   #tabs{padding:0 54px 0 6px}#tabs button{font-size:13.5px}
   select,#ask input{font-size:16px}
-  body.drawer .mk:not(.on) span,body.marg .mk:not(.on) span,body.drawer .tn,body.marg .tn{display:none}
+  body.drawer .mk:not(.on) span,body.marg .mk:not(.on) span,body.drawer .tn,body.marg .tn,body.drawer .aqp,body.marg .aqp{display:none}
   body.drawer .mk,body.marg .mk{--st:16px!important}
 }
 @media(max-height:760px) and (min-width:761px){.tc{height:250px}.pic{height:150px}}
@@ -308,9 +352,11 @@ ul.do li::before{content:"";position:absolute;left:2px;top:17px;width:13px;heigh
     <button class="btn">RESEARCH TOPIC</button>
   </form>
   <div class="err" id="askErr" role="alert"></div>
+  <p class="hint">Ask why something happens, what it does, or how to fix it. The site searches published research and gives you an answer with solutions.</p>
   <div class="sec"><h2>Starter topics</h2><p>One slice through Nepal, from the plains to Everest. Each topic sits near the height where it hits hardest.</p></div>
   <div id="ridge"></div>
   <div id="strip" class="glass"></div>
+  <section id="air" class="glass" aria-label="Air quality"></section>
   <form id="trip" class="glass">
     <div><h2>Other maps find the fastest road. MargSafe finds the one that stays open.</h2>
     <p><i>Marg</i> means road. MargSafe scores landslide and flash-flood risk on every highway for the hour you would reach it, then moves you to another road before a closure traps you.</p></div>
@@ -321,10 +367,11 @@ ul.do li::before{content:"";position:absolute;left:2px;top:17px;width:13px;heigh
 
 <section id="places" class="view" aria-label="Places">
   <aside id="marg" class="glass" aria-label="MargSafe route planner"></aside>
-  <div id="tools"><button class="btn sm ghost glass" id="openMarg">Check the road</button><button class="btn sm ghost glass" id="recenter">Recenter map</button></div>
+  <div id="tools"><button class="btn sm ghost glass" id="openAns">The answer</button><button class="btn sm ghost glass" id="aqBtn" aria-pressed="false" aria-label="Show air quality on the map" hidden>AQI</button><button class="btn sm ghost glass" id="openMarg">Check road</button><button class="btn sm ghost glass" id="recenter">Recenter</button></div>
   <div id="cards"></div>
-  <aside id="drawer" class="glass" aria-label="Place report">
+  <aside id="drawer" class="glass" aria-label="Place report" tabindex="-1">
     <button class="x" id="closeD" aria-label="Close report">&times;</button>
+    <div class="scroll" id="aScroll" hidden></div>
     <div class="scroll" id="dScroll"><figure class="pic" id="pic"></figure><div class="dh" id="dh"></div>
       <div id="tabs" role="tablist" aria-label="Report sections"></div><div id="panel" role="tabpanel" tabindex="0"></div></div>
     <div class="foot"><button class="btn sm" id="share">Share Summary</button><button class="btn sm ghost" id="print">Print Report</button></div>
@@ -671,6 +718,7 @@ function free(){                                           // part of the screen
 }
 function nepalAlt(){const f=free(),w=(f.r-f.l)/innerWidth,asp=innerWidth/innerHeight,hh=(f.b-f.t)/innerHeight;return clamp(Math.max((innerWidth<=760?.168:.15)/(w*2*FOV*asp),.075/(Math.max(hh,.1)*2*FOV)),.12,1.2)}
 function aim(){
+  for(const l of labels)l.w=null;                           // panels can hide label text, so measure again
   const f=free();T.sx=(f.l+f.r)/2-innerWidth/2;T.sy=(f.t+f.b)/2-innerHeight/2;
   const v=document.body.dataset.view;
   if(v==='places'){T.alt=nepalAlt();T.tilt=.5;fly(NEPAL.lo,NEPAL.la)}
@@ -717,6 +765,7 @@ function drawLabels(){
     let show=ok;
     if(ok&&!o.at){const W=(l.w??=el.offsetWidth)/2+3;let st=24;while(st<150&&taken.some(b=>hits([x-W,y-st-36,x+W,y-st-2],b)))st+=9;if(st!==l.st){l.st=st;el.style.setProperty('--st',st+'px')}taken.push([x-W,y-st-36,x+W,y-st-2],[x-9,y-9,x+9,y+9])}
     else if(ok&&o.at==='r'){const b=[x+6,y-9,x+12+(l.w??=el.offsetWidth),y+9];show=!taken.some(q=>hits(b,q));if(show)taken.push(b)}
+    else if(ok&&o.g==='a'){const b=[x-19,y-13,x+19,y+13];show=!taken.some(q=>hits(b,q));if(show)taken.push(b)}
     el.classList.toggle('off',!show);if(ok)el.style.transform=o.at==='c'?`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`:o.at==='r'?`translate(${(x+8).toFixed(1)}px,${(y-6).toFixed(1)}px)`:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,calc(-100% + 6px))`}
 }
 
@@ -740,6 +789,314 @@ function frame(now){
 }
 function resize(){const w=innerWidth,h=innerHeight;cam.aspect=w/h;cam.updateProjectionMatrix();uRes.value.set(w,h);if(renderer){renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(w,h,false)}aim()}
 
+/* ============ ANSWERS ============
+   Each guide: [id, topic, phrases that match it, title, {why, effect, fix}, causal chain, solutions [when, title, how], proof [text, source key]] */
+Object.assign(SRC,{
+ imja:['PreventionWeb and UNDP, lowering Imja Lake','https://www.preventionweb.net/news/building-climate-resilience-nepals-mountains-and-plains'],
+ kiln:["CCAC, Nepal's rebuilt brick kilns",'https://www.ccacoalition.org/projects/building-cleaner-brick-kilns-nepal'],
+ revive:["SCMP, communities reviving Nepal's springs",'https://www.scmp.com/week-asia/health-environment/article/3253884/nepals-springs-dry-due-climate-change-construction-local-communities-lead-revival-efforts'],
+ warn:["UNDRR, early warning during Nepal's monsoon",'https://www.undrr.org/news/early-warning-systems-saving-lives-during-nepals-monsoon'],
+ undp:['UNDP, Where Every Minute Matters','https://www.undp.org/nepal/stories/where-every-minute-matters'],
+ slope:['World Bank, protecting slopes on Nepal roads (2025)','https://www.worldbank.org/en/news/feature/2025/02/10/protecting-slopes-to-build-resilient-roads-in-nepal'],
+ ev:['Kathmandu Post, EV share of imports (2025)','https://kathmandupost.com/money/2025/07/28/nepal-shifts-gears-as-evs-hit-73-percent-of-4-wheeler-imports'],
+ rice:['IFAD, stress-tolerant rice in Nepal','https://www.ifad.org/en/w/opinions/drought-tolerant-rice-varieties-benefit-farmers-even-in-non-drought-years'],
+ dengue:['Human Rights Watch, dengue and climate in Nepal (2022)','https://www.hrw.org/news/2022/11/28/nepal-dengue-surge-exposes-climate-risk']});
+const SOON='This week',YEAR='This year',GOV='Needs government';
+const GUIDES=[
+['springs','water','spring|springs|dhara|mul|kuwa|drying up|dry up|drinking water|water shortage|water scarcity|fetch water|well|wells|tap|groundwater|aquifer|recharge','Why hill springs are drying',
+ {why:'Springs dry up because less rain is soaking into the hill above them. Rain now falls in harder bursts that run off, and roads, buildings and filled-in ponds stop the rest from sinking in.',effect:'When a spring fails, families walk further for water, girls lose school time, terraces are abandoned and some villages have to move.',fix:'Springs can come back if you catch rain on the slope that feeds them. That means finding the recharge area, digging trenches and ponds there, and keeping it planted.'},
+ ['Monsoon rain arrives in shorter, heavier bursts.','Most of it races downhill instead of soaking into the soil.','Road cuts and lost ponds break the path to the underground store.','The store runs low by spring, and the source slows or stops.'],
+ [[SOON,'Measure the flow','Time how long the spring takes to fill a bucket, once a month. The record shows how fast it is falling and whether repairs work.'],[YEAR,'Dig trenches and recharge ponds','Build them above the spring along the contour, so rain stops and sinks in. Get a geologist to mark the recharge area first, because it may lie on another slope.'],[YEAR,'Harvest roof water','A gutter and a tank cover washing and livestock, which leaves the spring for drinking.'],[GOV,'Protect recharge areas from road cuts','Ward and municipal road plans should map springs before any digging starts.']],
+ ['Community groups in Namobuddha, Kavre, have built recharge ponds and planted trees above their springs.','revive']],
+['peakwater','water','irrigation|snowmelt|dry season|river flow|drought|canal|hydropower|hydroelectric|electricity|dam|power plant','Less snow, less dry-season water',
+ {why:'Rivers depend on snow and ice in the months without rain. With less winter snow and shrinking glaciers, flow is becoming less reliable just when fields and turbines need it.',effect:'Fields miss their spring water, and run-of-river power plants make less electricity in the dry season.',fix:'Store monsoon water for the dry months, waste less on the field, and plan power and irrigation for a river that will peak and then fall.'},
+ ['Warmer winters bring less lasting snow.','Glaciers melt faster, so some rivers rise for a few decades.','River flow peaks, which is expected around mid-century.','After that, dry-season water falls for farms and power.'],
+ [[SOON,'Water at dawn or dusk','Less evaporates, so the same canal turn goes further.'],[YEAR,'Build small farm ponds','A lined pond filled in the monsoon can carry vegetables through spring.'],[YEAR,'Switch to drip or sprinkler lines','They put water at the root and suit terraces well.'],[GOV,'Add storage and solar to the grid','Solar power is strongest in the dry months, when river plants are weakest.']],
+ ['Stress-tolerant rice yielded about 30% more than traditional varieties in a survey of 900 Nepali households, even in a year without drought.','rice']],
+['smog','air','air pollution|smog|haze|pm2.5|aqi|winter air|kathmandu air|breathing|breathe|lung|asthma|mask|dust|polluted','Why the air gets so bad',
+ {why:'Smoke from engines, kilns, stoves and fires gets trapped. In winter, cold air settles in the valley under a lid of warmer air, so the pollution stays at street level for days.',effect:'Dirty air is the biggest health risk in Nepal. It causes about 26,000 early deaths a year and takes 3.4 years off the average life.',fix:'Cut smoke where it starts: cleaner vehicles, cleaner kilns and electric cooking. Until then, check the air each day and protect children and older people first.'},
+ ['Engines, kilns, stoves and open fires release fine particles.','Winter cold sinks into the valley, and warm air above seals it.','With little rain or wind, the particles build up for days.','People breathe them deep into the lungs and bloodstream.'],
+ [[SOON,'Check the AQI before outdoor exercise','Above 150, move workouts indoors and wear an N95 near traffic. Cloth masks do little.'],[SOON,'Stop burning rubbish','Burning plastic puts some of the worst smoke right at breathing height.'],[YEAR,'Cook with electricity','It removes the smoke your family breathes most.'],[GOV,'Enforce emission tests','Test trucks and buses on the road, and publish the results.']],
+ ['Rebuilt brick kilns in Nepal cut particle pollution by about 60% and burned 40 to 50% less coal.','kiln']],
+['kilns','air','brick|bricks|kiln|kilns|factory|factories|industry|industrial|coal|cement','How brick kilns pollute, and how to clean them',
+ {why:'Older kilns burn coal unevenly. Fuel that does not burn fully leaves the chimney as black smoke, mostly in the dry winter months when the air is already trapped.',effect:'Kiln smoke harms workers and nearby villages first, then drifts into the city. The soot also darkens snow and speeds up melting.',fix:'Stack bricks in a zigzag so hot air travels further and fuel burns completely. It cuts smoke and coal together, so it pays the owner back.'},
+ ['Coal is fed in bursts into a poorly mixed fire.','Part of it never burns and leaves as soot.','Kilns run in winter, when the air cannot clear.','Workers and nearby homes breathe the worst of it.'],
+ [[SOON,'Feed fuel little and often','Small, steady feeding burns cleaner and costs nothing.'],[YEAR,'Convert to zigzag stacking','Projects in Nepal reported a payback of under two years.'],[YEAR,'Buy from cleaner kilns','Builders and public projects can ask for bricks from zigzag kilns.'],[GOV,'Set and check a chimney standard','Tie each yearly permit to a measured result.']],
+ ['After the 2015 earthquake, kilns rebuilt to new designs cut particle pollution by about 60%.','kiln']],
+['vehicles','air','vehicle|vehicles|traffic|diesel|petrol|bus|buses|truck|trucks|motorbike|scooter|electric car|electric vehicle|electric vehicles|ev|evs|transport','Traffic smoke and the shift to electric',
+ {why:'Old diesel engines climb steep roads in low gear, where they burn fuel badly. Broken surfaces add dust, and narrow streets hold it all at face height.',effect:'Drivers, traffic police, street sellers and schoolchildren near main roads breathe the most.',fix:'Move buses and trucks to electric power first, because each one replaces many dirty trips, and maintain the diesel vehicles that remain.'},
+ ['Overloaded diesel engines burn fuel incompletely on climbs.','Broken roads throw dust back into the air.','Tall buildings and narrow lanes trap it.','People beside the road breathe it all day.'],
+ [[SOON,'Share or combine trips','Walk short trips and combine errands. Cold engines pollute the most.'],[YEAR,'Service the engine','Clean filters and injectors cut black smoke at once.'],[YEAR,'Choose electric for the next vehicle','Nepal\'s grid runs mostly on hydropower, so the gain is real.'],[GOV,'Electrify public buses first','Keep tax rules stable so operators can plan the purchase.']],
+ ['EVs made up about 73% of the four-wheeled passenger vehicles Nepal imported in fiscal year 2024/25.','ev']],
+['cooking','air','cook|cooking|stove|stoves|cookstove|firewood|indoor|kitchen|biogas|lpg|induction','Smoke inside the home',
+ {why:'Wood and dung burn poorly in an open stove, and most kitchens have little ventilation. The smoke fills the room where families spend the most time.',effect:'Women and small children breathe the most, which raises the risk of pneumonia, lung disease and eye problems.',fix:'Electric cooking removes the smoke entirely. Where power is weak, a chimney or biogas is the next best step.'},
+ ['Damp wood or dung burns at low heat.','It gives off fine particles and carbon monoxide.','A closed kitchen holds the smoke for hours.','Cooks and children breathe it every day.'],
+ [[SOON,'Dry the wood and open a vent','Dry wood and a window near the roof cut smoke today.'],[YEAR,'Add an induction stove','Start with rice and tea. Check that the house wiring can carry it.'],[YEAR,'Consider biogas','Two or three cattle can supply enough for a small family.'],[GOV,'Strengthen village power lines','Electric cooking needs a steady supply at mealtimes.']],
+ ['The World Bank lists cleaner household cooking among the main ways to improve the air in Nepal.','wb']],
+['wildfire','forest','wildfire|wildfires|forest fire|forest fires|fire|fires|burning|stubble|crop burning','Why forests burn more',
+ {why:'A winter with little rain leaves the forest floor covered in dry leaves. People light most fires, often to clear fields or encourage new grass, and they spread before anyone reaches them.',effect:'Fires kill people and wildlife, choke cities with smoke and leave bare slopes that slide in the next monsoon.',fix:'Remove the fuel before March, control field burning and give village fire crews tools and alerts. Fires are cheap to stop when small.'},
+ ['A dry winter leaves deep, dry litter.','A field fire, cigarette or lit pasture escapes.','Wind and steep ground carry it uphill fast.','Smoke spreads, and the burned slope erodes in the rains.'],
+ [[SOON,'Never burn fields on a windy day','Clear a strip around the field, keep water ready and stay until it is cold.'],[YEAR,'Clear leaf litter and fire lines','Community forest groups can compost the leaves or press them into fuel bricks.'],[YEAR,'Set up a village fire crew','Beaters, boots, masks and a phone tree make the difference in the first hour.'],[GOV,'Send satellite fire alerts to wards','Fires can be spotted from space within hours, but the message has to reach someone nearby.']],
+ ['Community groups already manage much of Nepal\'s forest, which helped cover grow from 26% to 45% of the land.','forest']],
+['chure','forest','chure|churia|siwalik|sand mining|gravel|mining|quarry|crusher|riverbed|boulder','What is happening to the Chure hills',
+ {why:'The Chure is made of young, loose rock. Digging sand and gravel, grazing and clearing trees remove what little holds it together, so each monsoon washes more of it onto the plains.',effect:'Riverbeds in the Tarai rise with gravel, floods spread over farms, and wells drop because less water soaks in.',fix:'Limit digging to what the river replaces each year, fence worn slopes so plants return, and protect the gravel zone that refills Tarai wells.'},
+ ['Trees and gravel are taken from soft hills.','Heavy rain cuts deep gullies.','Rivers drop the gravel on the plains and rise above the fields.','Floods spread, and wells refill more slowly.'],
+ [[SOON,'Report illegal digging','Photos with a date and location give the ward something to act on.'],[YEAR,'Keep animals off bare slopes','Stall feeding for a few seasons lets grass and shrubs return.'],[YEAR,'Build small check dams','Stone and bamboo dams in gullies slow water and hold soil.'],[GOV,'Cap extraction by measured supply','Survey riverbeds before and after each monsoon, and set quotas from that.']],null],
+['deforest','forest','deforestation|forest|forests|logging|trees|tree cutting|timber|encroachment|plantation|reforestation|afforestation','Forest loss in Nepal',
+ {why:'Nepal has regained forest overall, but roads, settlements, mining and fire still clear it in the Tarai and Chure, where land is most valuable.',effect:'Losing trees loosens slopes, dries springs, pushes wildlife into villages and removes fuel and fodder that families depend on.',fix:'Give local groups real control and a share of the income, protect natural regrowth, and make every new road account for the trees and slopes it removes.'},
+ ['Land is cleared for roads, homes or farming.','Roots die and the soil loses its grip.','Rain runs off faster and carries soil away.','Slopes fail, springs weaken and rivers fill with silt.'],
+ [[SOON,'Join your community forest group','It decides on cutting, planting and fire control near your home.'],[YEAR,'Let forests regrow naturally','Protecting young shoots is often cheaper and more successful than planting.'],[YEAR,'Plant native, mixed species','Mixed forests resist fire and pests better than rows of pine.'],[GOV,'Plan roads around forests','Require a slope and forest check before any new cut.']],
+ ['Forest cover grew from 26% of the land in 1992 to 45% in 2016, largely through community forestry.','forest']],
+['wildlife','forest','wildlife|yaks|snow leopards|animal|animals|tiger|tigers|rhino|rhinos|elephant|elephants|snow leopard|biodiversity|species|habitat|bird|birds|yak|red panda','How climate change affects wildlife',
+ {why:'Each species lives within a band of temperature and height. As Nepal warms, those bands move uphill, and animals run out of mountain or run into farms.',effect:'Snow leopards lose open ground as trees climb, grassland animals lose water in the dry season, and more animals enter villages to feed.',fix:'Keep connected corridors from low to high ground, manage water and grass inside parks, and pay for losses quickly so people do not retaliate.'},
+ ['Temperatures rise and seasons shift.','Plants and prey move uphill or fade.','Animals follow, or leave the forest for crops.','Contact with people increases, and both are hurt.'],
+ [[SOON,'Secure livestock at night','A strong, covered pen prevents many leopard attacks.'],[YEAR,'Grow crops animals avoid','Mint, chamomile and lemongrass at the forest edge lose less to wildlife.'],[YEAR,'Restore ponds in corridors','Water inside the forest keeps animals there in spring.'],[GOV,'Build wildlife crossings into highways','Underpasses and speed limits save animals and drivers.']],null],
+['landslide','flood','landslide|landslides|mudslide|slope|slopes|debris flow|rockfall|hillside|erosion','Why slopes fail in Nepal',
+ {why:'A slope fails when water fills the tiny gaps in soil and rock and pushes the grains apart. Nepal\'s hills are steep and cracked, and road cuts remove the base that held them up.',effect:'Landslides bury homes and vehicles with little warning, close highways for days and dam rivers that can later burst.',fix:'Keep water out of the slope. Drains come first, then planting and walls, then moving the people who live where nothing will hold.'},
+ ['Long rain soaks the ground for days.','A short, heavy burst pushes water pressure up inside the slope.','A cut or undercut base can no longer hold the weight.','The slope moves, often at night and within seconds.'],
+ [[SOON,'Learn the warning signs','New cracks, leaning trees, bulging walls or a spring that turns muddy mean leave now and tell others.'],[SOON,'Clear drains before the rain','Blocked drains send water straight into the slope.'],[YEAR,'Plant and drain the slope','Broom grass, vetiver and bamboo hold shallow soil, but only where water can escape.'],[GOV,'Treat road cuts as soon as they are made','Budget for drains and planting with the road itself, not after it fails.']],
+ ['More than 100 slopes on the Narayanghat–Mugling road were treated with drainage and planting, which improved their stability in the monsoon.','slope']],
+['floods','flood','flood|floods|flooding|inundation|monsoon|river bank|embankment|melamchi|koshi|karnali|submerged|waterlogging','Why floods are getting worse',
+ {why:'Warmer air holds about 7% more water per degree, so storms can drop more rain in less time. It lands on steep hills, paved towns and narrowed rivers that cannot carry it.',effect:'Floods take lives, homes, seed and livestock in hours. Dirty water then spreads illness, and sand can ruin fields for years.',fix:'Warn people earlier, keep buildings off the river\'s land, and give the water space. Walls alone often move the flood to the next village.'},
+ ['Moist air meets the mountains and drops heavy rain.','Steep slopes send it to the river within hours.','Buildings and gravel have narrowed the channel.','The river takes back its floodplain, with homes on it.'],
+ [[SOON,'Agree on a safe place and a signal','Choose high ground, a route that avoids bridges, and who helps older neighbors.'],[SOON,'Raise what you cannot lose','Keep seed, documents and medicine above last flood\'s mark.'],[YEAR,'Build a community warning chain','Upstream watchers phone downstream wards when the river rises.'],[GOV,'Keep new building off the floodplain','Mark flood zones on the ground, not only on maps.']],
+ ['In Kailali, SMS and phone warnings along the Karnali River have helped save lives, according to local officials.','warn']],
+['roads','flood','road|roads|highway|highways|travel|trip|journey|route|drive|driving|bp highway|prithvi|mugling|narayanghat|araniko|safe to travel|blocked','Why highways fail, and how to travel safely',
+ {why:'Most highways follow river valleys, with a cut slope above and a river below. One storm can push from both sides at once, and there are few other roads to take.',effect:'Vehicles get trapped between slides, towns lose fuel and food, and people are killed waiting in queues under moving slopes.',fix:'Time the trip around the rain, choose the road most likely to stay open, and turn back early. For the roads themselves, drainage and slope repair save the most.'},
+ ['Heavy rain soaks the slope above the road.','The river below rises and cuts into the base.','One section fails and traffic stops.','Vehicles queue under slopes that are still moving.'],
+ [[SOON,'Check the road for the hour you will be there','MargSafe scores each section for your arrival time, not for now.'],[SOON,'Travel in daylight in the monsoon','You cannot see a moving slope at night.'],[SOON,'Never queue below a slide','Turn round and wait in the last town.'],[GOV,'Close roads before they fail','Use rain thresholds to stop traffic early, and give drivers safe places to wait.']],
+ ['Drainage and planting on more than 100 slopes made the Narayanghat–Mugling road more stable in the monsoon.','slope']],
+['glof','ice','glof|glacial lake|glacial lakes|lake outburst|outburst|imja|tsho rolpa|thame|bhote koshi|rasuwa|lake burst|dangerous lake','How glacial lakes burst',
+ {why:'Melting ice pools behind a ridge of loose rock left by the glacier. An avalanche, a landslide or slow seepage can break that ridge, and the lake empties down the valley.',effect:'The flood carries boulders and trees, destroys bridges and power plants, and can reach villages within minutes to hours.',fix:'Lower the most dangerous lakes, put sirens downstream, and keep homes and lodges off the river terrace.'},
+ ['A glacier melts back and leaves a hollow.','Meltwater fills it behind loose rock.','Falling ice or rock throws a wave over the dam.','The dam gives way and the lake rushes down.'],
+ [[SOON,'Know the signal and the path up','A sudden roar, or a river that drops or turns muddy, means climb at once.'],[YEAR,'Hold a siren drill each season','A siren only works if people know which way to run.'],[GOV,'Drain the riskiest lakes','Cut a controlled channel and lower the water a few metres.'],[GOV,'Share data across the border','Many lakes that threaten Nepal are in Tibet, so warnings must cross too.']],
+ ['In 2016, engineers and the Nepal Army lowered Imja Lake near Everest by about 3.4 m, and sirens were installed downstream.','imja']],
+['glacier','ice','glacier|glaciers|melting|ice|snow|snowline|himalaya|himal|everest|khumbu|langtang|annapurna|permafrost','Why Himalayan glaciers are shrinking',
+ {why:'Glaciers shrink when summer melting outpaces new snow. Warmer air lifts the freezing line by roughly 150 m per degree, rain replaces some snow, and soot helps the ice absorb sunlight.',effect:'Lakes grow and can burst, rivers swell for a few decades and then drop, and mountain farms lose the meltwater they plan around.',fix:'Only cutting greenhouse gases saves most of the ice. Cutting soot helps sooner, and Nepal can prepare for the water and floods already on the way.'},
+ ['The air warms and the freezing line climbs.','More ice melts each summer, and less snow replaces it.','Dark rock and soot absorb heat and speed it up.','The glacier thins, retreats and leaves lakes behind.'],
+ [[SOON,'Cut black smoke','Less rubbish burning and cleaner stoves mean less soot on the snow.'],[YEAR,'Store water at village level','Tanks and ponds replace some of what the snow used to hold.'],[GOV,'Monitor more glaciers','Most are too remote to be measured each year, so surprises are likely.'],[GOV,'Press for global emission cuts','Nepal adds very little to the problem and has a strong case for climate finance.']],
+ ['Lowering Imja Lake by about 3.4 m in 2016 showed that some of the danger from melting can be engineered down.','imja']],
+['dengue','heat','dengue|mosquito|mosquitoes|malaria|disease|diseases|health|illness|fever|hospital|cholera','How a warmer climate spreads disease',
+ {why:'Mosquitoes that carry dengue need warmth and standing water. Warmer hill towns, open water tanks and busy highways now give them all three.',effect:'Dengue reached 76 of Nepal\'s 77 districts in 2022, with more than 52,000 reported cases by November. Dirty flood water also spreads diarrhea and cholera.',fix:'Remove standing water every week. That is more effective than spraying, because it stops mosquitoes before they can fly.'},
+ ['Hill towns stay warm enough for mosquitoes for longer.','Water stored in open tanks and tires gives them somewhere to breed.','Travelers carry the virus between towns.','Cases climb after the monsoon, in places with little experience of it.'],
+ [[SOON,'Empty standing water weekly','Check buckets, flowerpots, tires and coolers. Cover every tank.'],[SOON,'Avoid aspirin and ibuprofen for a fever','If dengue is possible, use paracetamol and see a health worker. The others can worsen bleeding.'],[YEAR,'Run ward clean-ups before the monsoon','One untreated yard can supply a whole street.'],[GOV,'Prepare hill hospitals','Stock tests and train staff before the season, not during it.']],
+ ['Researchers and officials link the spread into high districts to warming, along with urban growth and travel.','dengue']],
+['heatwave','heat','heat|heatwave|heat wave|hot|hotter|summer|loo|urban heat|sunstroke|heatstroke|nepalgunj','Why it is getting hotter, and how to stay safe',
+ {why:'Greenhouse gases hold heat near the ground. In the Tarai that adds to hot, dry spring winds, and in cities concrete stores the heat and releases it all night.',effect:'Heat strains the heart and kidneys. Outdoor workers, babies, older people and pregnant women are at most risk, especially when nights stay hot.',fix:'Shift work to the cool hours, drink before you are thirsty, and cool roofs and streets with white paint and shade.'},
+ ['Greenhouse gases trap more heat each decade.','Dry spring winds cross the plains.','Concrete and tin roofs soak it up all day.','Nights stay hot, so bodies cannot recover.'],
+ [[SOON,'Work before 11 and after 4','Rest in shade in between, and drink water with a little salt and sugar.'],[SOON,'Know heatstroke','Confusion, hot skin or fainting is an emergency. Cool the person with water and get help.'],[YEAR,'Paint the roof white','Reflective paint lowers the room temperature the same day.'],[GOV,'Open cool rooms and adjust school hours','Use health posts and schools as shelters when a heat alert is issued.']],null],
+['climate','heat','climate change|global warming|warming|temperature|temperatures|rising temperature|carbon|co2|emission|emissions|greenhouse|paris|cop','What climate change means for Nepal',
+ {why:'Burning coal, oil and gas adds gases that trap heat. Most of it is burned far from Nepal, but mountains warm faster, so Nepal feels it early.',effect:'Maximum temperatures rose about 0.056°C a year from 1971 to 2014. That brings harder rain, less snow, drier springs and new diseases in the hills.',fix:'Nepal needs both sides: use its clean hydropower in place of fuel, and prepare homes, farms and roads for the change that is already coming.'},
+ ['Fossil fuels release heat-trapping gases.','Air and oceans warm, and mountains warm faster.','Snow shrinks, storms strengthen and dry spells lengthen.','Farms, roads, health and water supplies all feel it together.'],
+ [[SOON,'Learn your own main risk','A flood, a landslide, heat and a dry spring need different plans. The quiz in each place report helps.'],[YEAR,'Move cooking and transport to electricity','It cuts fuel bills, smoke and emissions at once.'],[YEAR,'Protect the water source above you','Springs and forests are the cheapest protection a village has.'],[GOV,'Claim and track climate finance','Publish where the money goes, down to the ward.']],
+ ['EVs made up about 73% of the four-wheeled passenger vehicles Nepal imported in fiscal year 2024/25.','ev']],
+['farming','water','farm|farming|farmer|farmers|crop|crops|rice|paddy|wheat|maize|apple|apples|agriculture|harvest|food|livestock|cattle|yield','How climate change affects farming',
+ {why:'Crops follow a calendar, and the calendar is breaking. The monsoon may start late, pause for weeks, then return during harvest, and warmer winters bring more pests.',effect:'Yields swing from year to year. October 2021 rain alone destroyed paddy worth at least Rs 8 billion.',fix:'Spread the risk. Mix varieties that handle drought and flood, store some water, dry the harvest quickly and insure what you can.'},
+ ['Rain starts late or stops mid-season.','Seedlings dry out, or young plants drown.','Warm winters let pests survive and move uphill.','Late storms hit ripe grain in the field.'],
+ [[SOON,'Check a 5-day forecast before cutting','A tarpaulin and two dry days can save a harvest.'],[YEAR,'Plant stress-tolerant seed on part of the land','Compare it with your usual variety before you switch.'],[YEAR,'Add a pond and mulch','Mulch keeps soil damp, and a pond bridges a dry spell.'],[GOV,'Make crop insurance simple','Pay out on measured rain, so farmers do not wait months for an inspector.']],
+ ['In a survey of 900 Nepali households, stress-tolerant rice yielded about 30% more than traditional varieties.','rice']],
+['waste','water','waste|plastic|plastics|garbage|rubbish|trash|litter|landfill|sewage|bagmati|river pollution|water pollution|recycle|recycling|banchare','How waste ends up in rivers',
+ {why:'Towns grow faster than their waste services. Rubbish is tipped on riverbanks or burned, drains run straight into the river, and the dry season leaves too little water to dilute it.',effect:'Dirty rivers spread illness and kill fish. Plastic also blocks drains, so an ordinary storm can flood a street, and burning it fills the air with toxic smoke.',fix:'Separate food waste first, because it is the largest and smelliest share. Then collect what remains reliably, and treat sewage before it reaches the river.'},
+ ['Mixed waste piles up where collection is rare.','People burn it or tip it on the riverbank.','Rain washes it into drains, which clog and overflow.','The river carries it to the next town and its fields.'],
+ [[SOON,'Keep food waste apart','Compost it or give it to a neighbor with animals. The rest then stays dry and can be recycled.'],[SOON,'Clear the drain outside your home','Do it before the monsoon, and bag what you remove.'],[YEAR,'Sell sorted plastic, metal and paper','Scrap collectors pay for clean, dry material.'],[GOV,'Treat sewage before it reaches the river','Connect homes to sewers that end at a working plant, and publish water tests.']],null],
+['migration','heat','migration|migrate|migrants|displaced|displacement|relocate|relocation|resettlement|leave their village|abandoned','How climate pushes people to move',
+ {why:'Few people move because of climate alone. It usually adds the last push: a spring that dries, a field lost to a slide, or two bad harvests when there is already little work.',effect:'Young people leave first. Women and older people stay behind with more work, terraces go untended, and families who move to a city often settle on cheap land that floods.',fix:'Make it possible to stay, with water and steady income, and make it safe to go, with land, documents and services at the other end.'},
+ ['Water fails or land is lost.','Income drops and debt grows.','One person leaves to earn, then others follow.','The village has fewer hands to repair what is left.'],
+ [[SOON,'Keep land and identity papers safe','Families without documents often miss out on relief and resettlement.'],[YEAR,'Restore the water source first','A working spring is often what decides whether a village stays.'],[YEAR,'Plan a move together','Moving as a group keeps neighbors, schools and support intact.'],[GOV,'Offer safe land before a disaster','Resettling people early costs less and lets them choose.']],null],
+['storms','weather','storm|storms|cyclone|tornado|hail|hailstorm|wind|cloudburst|extreme weather|unseasonal|heavy rain','Why storms are stronger and less predictable',
+ {why:'Warm air and warm seas load storms with extra moisture. When that air hits the Himalaya it rises quickly and drops the rain at once, sometimes well outside the monsoon.',effect:'One storm can flatten a harvest, tear off roofs and close several highways in a night.',fix:'Follow the forecast rather than the calendar, fix roofs before the season, and make sure warnings reach homes without smartphones.'},
+ ['Seas and air warm, so storms carry more water.','Moist wind meets steep mountains.','It is forced up, cools and releases rain fast.','Rain, hail or wind strikes a small area very hard.'],
+ [[SOON,'Pack a go-bag','Torch, power bank, water, medicine and copies of documents.'],[SOON,'Tie down the roof','Use wire or straps at every joint, and clear loose sheets from the yard.'],[YEAR,'Set up a phone tree','Each household calls two more, so nobody is missed.'],[GOV,'Add radar and rain gauges in the hills','Short storms often slip between today\'s stations.']],
+ ['Nepal recorded far more floods in 2024 than in 2014, yet yearly deaths from them fell from 129 to 91.','undp']],
+['lightning','weather','lightning|thunder|thunderstorm|thunderbolt','Staying safe from lightning',
+ {why:'Hot ground and moist air build tall storm clouds in the weeks before the monsoon. Ridges, lone trees and open fields then become the easiest path to the ground.',effect:'Farmers, herders and people sheltering under trees are struck most often.',fix:'When you hear thunder, get inside a solid building or a closed vehicle and wait 30 minutes after the last clap.'},
+ ['Spring sun heats the ground.','Moist air rises fast and builds tall clouds.','Charge builds up inside the cloud.','It strikes the highest point nearby.'],
+ [[SOON,'Leave ridges, fields and lone trees','If you are caught outside, crouch low on the balls of your feet. Do not lie flat.'],[SOON,'Give first aid at once','A person who has been struck is safe to touch. Start CPR if they are not breathing.'],[YEAR,'Put a rod and earthing on schools','One properly earthed system protects a whole building.'],[GOV,'Broadcast storm alerts by radio and SMS','Farmers need to hear before they leave for the field.']],null],
+['cold','weather','cold wave|cold|fog|foggy|winter|sheetlahar|frost|blizzard|snowstorm','Why cold waves and fog hit the Tarai',
+ {why:'In winter, cold air and moisture settle over the plains. Smoke particles give the fog something to cling to, so it blocks the sun for days and the ground never warms.',effect:'Families in thin-walled homes, day workers, babies and older people suffer most. Fog also causes crashes and ruins potato crops.',fix:'Keep people warm without smoke, protect seedlings at night, and slow or stop traffic when visibility drops.'},
+ ['Clear, still nights cool the ground.','Moist air near it turns to fog.','Smoke thickens the fog and it blocks the sun.','Days stay almost as cold as nights.'],
+ [[SOON,'Never burn coal in a closed room','Carbon monoxide kills without a smell. Use layers and hot water bottles.'],[SOON,'Drive with low beams in fog','High beams reflect back. If you cannot see the road edge, pull off and wait.'],[YEAR,'Insulate walls and gaps','Straw panels, mud plaster and paper on cracks help a great deal.'],[GOV,'Open night shelters on forecast','Use the forecast to open them early, not after the first deaths.']],null],
+['tourism','weather','tourism|tourist|tourists|trek|trekking|trekker|trekkers|mountaineering|climbing|climber|climbers|expedition|guide|porter|porters','How climate change affects trekking',
+ {why:'Trekking depends on settled weather, safe trails and clear views. Late storms, melting ice and haze now disturb all three in what used to be the best months.',effect:'Passes close without notice, trails wash away, and lodges, guides and porters lose a season\'s income.',fix:'Build slack into every trip, track the forecast each day, and spread visitors across more regions and months.'},
+ ['Storms arrive outside the old seasons.','Snow, slides or floods close trails and bridges.','Flights stop and groups get stuck.','Guides, porters and lodges lose their income.'],
+ [[SOON,'Add two spare days','Most accidents follow a rushed decision to keep a flight.'],[SOON,'Register and carry a way to call for help','Mobile coverage fades high up. Agree on check-in times.'],[YEAR,'Insure porters as well as clients','They carry the most risk and have the least cover.'],[GOV,'Put weather boards at trail entry points','A simple daily sign reaches people with no signal.']],null]
+].map(([id,topic,keys,title,a,chain,sol,proof])=>({id,topic,keys:keys.split('|'),title,a,chain,sol,proof}));
+const GUIDE=Object.fromEntries(GUIDES.map(g=>[g.id,g])),LEAD={heat:'climate',forest:'deforest',flood:'landslide',air:'smog',water:'springs',weather:'storms',ice:'glacier'};
+
+function intentOf(q){
+  q=q.toLowerCase();
+  if(/\b(stop|prevent\w*|solutions?|solve|reduc\w+|protect|fix|adapt\w*|save|cope|revive|restore|tackle|avoid|what (can|should)|how (can|should|could|to))\b/.test(q)&&!/^\s*why/.test(q))return'fix';
+  if(/\b(affect\w*|effects?|impacts?|harm\w*|consequences?|damage\w*|happens? (to|if|when)|dangerous|risks?)\b/.test(q))return'effect';
+  return'why';
+}
+const SPECIFIC=/ (lightning|thunder|thunderstorm|yaks?|tigers?|rhinos?|elephants?|snow leopards?|wildlife|dengue|malaria|mosquito(es)?|glof|glacial lakes?|lake outburst|migration|displaced|brick|kilns?|chure|apples?|plastic|garbage|waste|biogas|cookstove|firewood|springs|fog|trekking|wildfires?|forest fires?) /;
+const townsIn=q=>{q=q.toLowerCase();return Object.keys(GEO.nodes).map(k=>[k,q.indexOf(NN(k).toLowerCase())]).filter(x=>x[1]>=0).sort((a,b)=>a[1]-b[1]).map(x=>x[0])};
+/* understand the question: topic, closest guide, intent, places */
+function understand(query){
+  const R=classify(query),q=' '+words(query).join(' ')+' ',ws=words(query).map(stem);
+  const sc=GUIDES.map(g=>{let s=0;for(const k of g.keys){if(k.includes(' ')?q.includes(' '+k+' '):q.includes(' '+k+' '))s+=k.includes(' ')?3.5:2;else if(!k.includes(' ')&&k.length>4&&ws.includes(stem(k)))s+=1.2}
+    if(s&&R.matched&&g.topic===R.topic)s+=1;return[g,s]}).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+  const road=/\b(road|roads|highway|travel|trip|drive|route|bus)\b/.test(q)&&(/\b(safe|safest|travel|trip|open|closed|blocked)\b/.test(q)||townsIn(query).length>1);
+  for(const x of sc){if(x[0].id==='climate'&&sc.length>1)x[1]*=.35;if(SPECIFIC.test(q)&&x[0].keys.some(k=>SPECIFIC.test(' '+k+' ')&&q.includes(' '+k+' ')))x[1]+=4;if(x[0].id==='roads'&&road)x[1]+=6}sc.sort((a,b)=>b[1]-a[1]);
+  const starter=ORDER.find(t=>query===TOPICS[t].name+' in Nepal');
+  const exact=GUIDES.find(g=>g.title.toLowerCase()===query.trim().toLowerCase());
+  if(exact){R.guide=exact;R.topic=exact.topic;R.matched=true}
+  else if(starter){R.topic=starter;R.matched=true;R.also=null;R.guide=GUIDE[LEAD[starter]]}
+  else if(sc.length){R.guide=sc[0][0];R.topic=R.guide.topic;R.matched=true}
+  else if(R.matched)R.guide=GUIDE[LEAD[R.topic]];
+  R.more=[...new Set([...sc.slice(1,3).map(x=>x[0]),...GUIDES.filter(g=>g.topic===R.topic)])].filter(g=>g!==R.guide).slice(0,3);
+  R.intent=intentOf(query);R.towns=townsIn(query);
+  R.places=[...new Set([...R.named,...(R.matched?TOPICS[R.topic].places:['kathmandu','khumbu','pokhara'])])].slice(0,3);
+  if(R.also===R.topic)R.also=null;
+  return R;
+}
+
+/* ============ LIVE RESEARCH: open databases, no key needed ============ */
+const STOP=new Set('a an the and or of in on at to for from with by as is are was were be been being do does did can could should would will shall may might what why how when where who which that this these those it its they them their there here nepal nepali nepalese we our us you your i my me about into over under more most much many very so than then also between during get gets getting got make makes happen happens happening affect affects affected effect effects impact impacts cause causes caused causing reason reasons solution solutions solve stop prevent reduce fix climate change best way ways people if not no up down out safe'.split(' '));
+const keyTerms=q=>[...new Set(words(q).filter(w=>w.length>2&&!STOP.has(w)))];
+const clean=s=>String(s||'').replace(/<[^>]+>/g,' ').replace(/&lt;[^&]*&gt;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+const sentences=t=>clean(t).split(/(?<=[a-z0-9)%][.!?])\s+(?=[A-Z])/).filter(s=>s.length>70&&s.length<340&&!/copyright|©|\bthis (paper|study|article) (aims|is structured)|background:|objective/i.test(s));
+const hasStem=(text,t)=>text.includes(t)||(t.length>4&&text.includes(stem(t)));
+async function getJSON(u,ms=7000){const r=await fetch(u,{signal:AbortSignal.timeout(ms)});if(!r.ok)throw new Error(r.status);return r.json()}
+async function liveResearch(R){
+  const own=keyTerms(R.query),base=R.guide?keyTerms(R.guide.keys.slice(0,2).join(' ')):[];if(/climate|warming/i.test(R.query)&&!base.includes('climate'))base.push('climate');
+  const terms=own.length?own.slice(0,6):base;if(!terms.length)return{items:[],ok:true};
+  const enc=encodeURIComponent,near='(TITLE:nepal OR ABSTRACT:nepal)';
+  const epmc=q=>getJSON(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${enc(q)}&format=json&resultType=core&pageSize=12`).then(d=>d.resultList.result.map(p=>({title:clean(p.title).replace(/\.$/,''),year:p.pubYear,text:p.abstractText,url:p.doi?'https://doi.org/'+p.doi:`https://europepmc.org/article/${p.source}/${p.id}`,by:(p.authorString||'').split(',')[0],kind:'study'})));
+  const field=t=>`(TITLE:${t} OR ABSTRACT:${t})`;
+  const jobs=[
+    epmc(`${terms.slice(0,3).map(field).join(' AND ')} AND ${near}`),
+    epmc(`(${terms.map(field).join(' OR ')}) AND ${base.length?`(${base.map(field).join(' OR ')}) AND `:''}${near}`),
+    getJSON(`https://api.openalex.org/works?search=${enc([...terms,...(own.length<2?base:[])].slice(0,5).join(' ')+' Nepal')}&filter=has_abstract:true,language:en&per_page=12&select=title,publication_year,doi,id,authorships,abstract_inverted_index`).then(d=>d.results.map(p=>{const a=[];for(const[w,ix]of Object.entries(p.abstract_inverted_index||{}))for(const i of ix)a[i]=w;return{title:clean(p.title),year:p.publication_year,text:a.join(' '),url:p.doi||p.id,by:(p.authorships?.[0]?.author?.display_name||'').split(' ').pop(),kind:'study'}})),
+    getJSON(`https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${enc(terms.slice(0,4).join(' ')+' Nepal')}&gsrlimit=6&prop=extracts&exintro=1&explaintext=1&exlimit=6&format=json&origin=*`).then(d=>Object.values(d.query?.pages||{}).map(p=>({title:p.title,text:p.extract,url:'https://en.wikipedia.org/?curid='+p.pageid,kind:'wiki'})))];
+  const res=await Promise.allSettled(jobs),all=res.flatMap(r=>r.status==='fulfilled'?r.value:[]),seen=new Set(),out=[];
+  const topicWords=[...terms,...base];
+  for(const p of all){
+    const k=p.title.toLowerCase().replace(/\W/g,'').slice(0,60);if(!p.title||!p.text||seen.has(k))continue;seen.add(k);
+    const full=(p.title+' '+clean(p.text)).toLowerCase(),title=p.title.toLowerCase();
+    if(!/nepal|himalaya|kathmandu|tarai|terai/.test(full))continue;
+    const cover=terms.filter(t=>hasStem(full,t)).length;if(cover<Math.min(2,Math.ceil(terms.length*.5)))continue;
+    let best=null;
+    for(const s of sentences(p.text)){const l=s.toLowerCase();let v=terms.filter(t=>hasStem(l,t)).length*2+base.filter(t=>hasStem(l,t)).length;if(!v)continue;
+      if(/\d/.test(s))v+=.8;if(/\b(aims?|aimed|objectives?|purpose|(was|were) (conducted|collected|studied|developed|selected)|this (study|paper|article) (investigates|examines|assesses|presents|explores|analyzes|analyses)|however, limited|addresses these)\b/.test(l))v-=5;if(/\b(found|finds|show|shows|showed|reveal|result|suggest|increas|decreas|declin|reduc)/.test(l))v+=1.4;
+      if(R.intent==='fix'&&/\b(recommend|should|effective|improv|adapt|manag|restor|mitigat|intervention|strateg)/.test(l))v+=2.2;
+      if(R.intent==='effect'&&/\b(impact|affect|loss|risk|vulnerab|mortality|damage)/.test(l))v+=1.6;
+      if(R.intent==='why'&&/\b(due to|cause|because|driven|attribut|factor|lead to|result of)/.test(l))v+=1.8;
+      if(/nepal|himalaya/.test(l))v+=.6;if(!best||v>best.v)best={s,v}}
+    if(!best||best.v<1.5)continue;
+    out.push({...p,quote:best.s,v:best.v+cover*1.5+terms.filter(t=>hasStem(title,t)).length*2+(/nepal/.test(title)?1.5:0)+(+p.year>2015?.6:0)+(p.kind==='wiki'?-2:0)});
+  }
+  out.sort((a,b)=>b.v-a.v);const st=out.filter(x=>x.kind==='study').slice(0,4),wk=out.filter(x=>x.kind==='wiki'&&(!R.guide||R.guide.keys.some(k=>k.length>3&&!/road|highway|travel|river/.test(k)&&x.title.toLowerCase().includes(k)))).slice(0,1);
+  return{items:[...st,...wk],read:seen.size,ok:res.some(r=>r.status==='fulfilled')};
+}
+
+/* ============ LIVE AIR QUALITY ============ */
+const AQ=[
+ [50,'Good','#a8ee90','Fine for everyone to be outdoors.'],
+ [100,'Moderate','#f2d05c','Fine for most people. If smoke or dust usually bothers you, take it easier outside.'],
+ [150,'Unhealthy for sensitive groups','#f5914a','Children, older people and anyone with asthma or heart disease should cut long or hard activity outdoors.'],
+ [200,'Unhealthy','#f4615c','Move exercise indoors. An N95 helps near traffic, and sensitive groups should stay inside when they can.'],
+ [300,'Very unhealthy','#c39bf7','Avoid outdoor exercise, keep windows shut and wear an N95 outside.'],
+ [1e4,'Hazardous','#f08bc0','Stay indoors if you can, seal gaps around windows and wear an N95 for any trip out.']];
+const aqOf=v=>AQ.find(a=>v<=a[0]);
+const aqTag=v=>`<b class="aqb num" style="background:${aqOf(v)[2]}">${v}</b>`;
+const AQ_SKIP=['simaltal','roshi'];                        // too close to a neighbor on the map
+let air=null,airBusy=null;
+function loadAir(){
+  const c=store.get('air'),fresh=c&&Date.now()-c.at<30*6e4;
+  if(fresh){if(air!==c.d&&!air||air?.at!==c.at){air=c.d;air.at=c.at;airReady()}return Promise.resolve(air)}
+  return airBusy??=(async()=>{
+    const ids=Object.keys(PLACES);
+    const d=await getJSON(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${ids.map(i=>PLACES[i].ll[1])}&longitude=${ids.map(i=>PLACES[i].ll[0])}&current=us_aqi,pm2_5,pm10&hourly=pm2_5&forecast_days=3&timezone=Asia%2FKathmandu`,12000);
+    const o={};ids.forEach((id,i)=>{const x=d[i],c=x.current;if(c.us_aqi==null)return;const k=Math.max(0,x.hourly.time.findIndex(t=>t.slice(0,13)===c.time.slice(0,13)));
+      o[id]={aqi:Math.round(c.us_aqi),pm:c.pm2_5,pm10:c.pm10,time:c.time.slice(11,16),h:x.hourly.time.slice(k,k+24).map((t,j)=>[+t.slice(11,13),x.hourly.pm2_5[k+j]]).filter(v=>v[1]!=null)}});
+    if(!Object.keys(o).length)throw new Error('empty');
+    store.set('air',{at:Date.now(),d:o});air=o;air.at=store.get('air')?.at;airReady();return o;
+  })().catch(e=>{console.warn('Live air quality unavailable',e);if(!air){airFail=true;paintAir()}}).finally(()=>airBusy=null);
+}
+let airFail=false;
+function airReady(){airFail=false;paintAir();if(S.R)paintAqMap();if(document.body.classList.contains('ans'))paintAnswer(true);else if(S.place&&S.tab==='now')setTab('now',true)}
+/* cleanest three daylight hours ahead, from the PM2.5 forecast */
+function bestHours(a){let b=null;for(let i=0;i+2<a.h.length;i++){const t=a.h.slice(i,i+3);if(t[0][0]<6||t[2][0]>18||t[2][0]<t[0][0])continue;const v=t.reduce((s,x)=>s+x[1],0)/3;if(!b||v<b.v)b={v,i,from:t[0][0],to:t[2][0]+1,tom:t[0][0]<a.h[0][0]}}return b}
+const hh=n=>String(n).padStart(2,'0')+':00';
+function pmBars(a){
+  const b=bestHours(a),W=440,H=132,l=30,g=20,n=a.h.length,mx=Math.max(20,...a.h.map(x=>x[1])),st=[5,10,20,25,50,100,200].find(s=>mx/s<=4)||500,top=Math.ceil(mx/st)*st,w=(W-l)/n,Y=v=>6+(H-g-6)*(1-v/top);
+  let s='';for(let v=0;v<=top;v+=st)s+=`<line x1="${l}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="#a8ee90" stroke-opacity=".12"/><text x="${l-7}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+  a.h.forEach(([h,v],i)=>{const on=b&&i>=b.i&&i<b.i+3,y=Y(v);s+=`<path class="bar" data-i="${i}" d="M${(l+i*w+1).toFixed(1)},${H-g}V${Math.min(y+3,H-g).toFixed(1)}q0,-3 3,-3h${(w-8).toFixed(1)}q3,0 3,3V${H-g}Z" fill="${on?'#a8ee90':'#47705a'}"/><rect data-i="${i}" x="${(l+i*w).toFixed(1)}" y="0" width="${w.toFixed(1)}" height="${H-g}" fill="transparent"/>`;if(h%6===0)s+=`<text x="${(l+i*w+w/2).toFixed(1)}" y="${H-4}" text-anchor="middle">${hh(h)}</text>`});
+  return`<div class="chart pm"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="PM2.5 forecast for the next 24 hours, from ${Math.round(Math.min(...a.h.map(x=>x[1])))} to ${Math.round(mx)} micrograms per cubic metre">${s}</svg><div class="tip"></div></div>${b?`<p class="best">Cleanest daylight hours: <b class="num">${hh(b.from)} to ${hh(b.to)}${b.tom?' tomorrow':''}</b></p>`:''}`;
+}
+function bindBars(root,a){const c=root.querySelector('.pm');if(!c)return;const t=c.querySelector('.tip'),sv=c.querySelector('svg');
+  const on=e=>{const i=e.target.dataset?.i;if(i==null)return;const r=e.target.getBoundingClientRect(),q=c.getBoundingClientRect(),y=c.querySelector(`.bar[data-i="${i}"]`).getBoundingClientRect();t.innerHTML=`<b class="num">${Math.round(a.h[i][1])} µg/m³</b>${hh(a.h[i][0])}`;t.style.left=clamp(r.left+r.width/2-q.left,44,q.width-44)+'px';t.style.top=(y.top-q.top-6)+'px';t.style.opacity=1};
+  sv.addEventListener('pointermove',on);sv.addEventListener('pointerdown',on);sv.addEventListener('pointerleave',()=>t.style.opacity=0)}
+function aqBlock(id){const a=air?.[id];if(!a)return'';const q=aqOf(a.aqi);return`<div class="aqn"><b class="num" style="background:${q[2]}">${a.aqi}</b><div><strong>${q[1]}</strong><span class="num">US AQI. PM2.5 ${Math.round(a.pm)}, PM10 ${Math.round(a.pm10)} µg/m³</span></div></div><p>${q[3]}</p>`}
+const AQ_NOTE='Air quality is a computer model from Copernicus, through Open-Meteo. It covers wide areas, so a street or a deep valley can be worse. The AQI also averages the past 24 hours, so it moves more slowly than PM2.5.';
+function paintAir(){
+  const el=$('#air');if(!air){el.innerHTML=`<h2>Air quality index (AQI)</h2><p class="fine">${airFail?'Live air quality is not answering right now. <button class="link" id="airTry">Try again</button>':'Loading live air quality…'}</p>`;if(airFail)$('#airTry').onclick=()=>{airFail=false;paintAir();loadAir()};return}
+  let id=store.get('airPlace','kathmandu');if(!air[id])id=Object.keys(PLACES).find(k=>air[k]);
+  const a=air[id],list=Object.keys(PLACES).filter(k=>air[k]).sort((x,y)=>PLACES[y].z-PLACES[x].z),mx=Math.max(150,...list.map(k=>air[k].aqi));
+  el.innerHTML=`<div class="aL"><h2>Air quality index (AQI)</h2><label class="fld">Place<select id="aP">${[...list].sort((x,y)=>PLACES[x].n.localeCompare(PLACES[y].n)).map(k=>`<option value="${k}"${k===id?' selected':''}>${PLACES[k].n}</option>`).join('')}</select></label>${aqBlock(id)}<h3>PM2.5 over the next 24 hours, µg/m³</h3>${pmBars(a)}</div>
+  <div class="aR"><h3>From the high valleys to the plains, now</h3><div class="rows">${list.map(k=>{const v=air[k].aqi,q=aqOf(v);return`<button data-k="${k}" aria-pressed="${k===id}" title="${q[1]}"><span>${PLACES[k].n}</span><em class="num">${PLACES[k].z.toLocaleString('en')} m</em><i><u style="width:${v/mx*100}%;background:${q[2]}"></u></i><b class="num">${v}</b><span class="sr">${q[1]}</span></button>`}).join('')}</div>
+  <div class="key">${AQ.filter((q,i)=>list.some(k=>aqOf(air[k].aqi)===q)).map(q=>`<span><i style="background:${q[2]}"></i>${q[1]}</span>`).join('')}</div><button class="btn sm ghost" type="button" id="aMap">See AQI on the map</button></div>
+  <p class="fine">Updated ${a.time}, Nepal time. ${AQ_NOTE}</p>`;
+  bindBars(el,a);const pick=k=>{store.set('airPlace',k);paintAir()};
+  $('#aP').onchange=e=>{pick(e.target.value);$('#aP').focus({preventScroll:true})};
+  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{pick(b.dataset.k);$(`#air [data-k="${b.dataset.k}"]`).focus({preventScroll:true})});
+  $('#aMap').onclick=()=>{if(!S.R)setReport(understand('Extreme weather in Nepal'));S.aq=true;document.body.classList.remove('drawer','ans','marg');go('places');paintAqMap()};
+}
+const aqOn=()=>!!air&&(S.aq??S.R?.topic==='air');
+function paintMarkers(){dropLabels('p');S.R.places.forEach(id=>{const p=PLACES[id],a=aqOn()&&air[id];const l=addLabel(`<span>${p.n}${a?aqTag(a.aqi):''}</span><i></i>`,p.ll,'mk',{g:'p',id,click:()=>openPlace(id)});if(id===S.place)l.el.classList.add('on')})}
+function paintAqMap(){
+  const on=aqOn();dropLabels('a');const b=$('#aqBtn');b.setAttribute('aria-pressed',on);b.hidden=!air;
+  if(on)for(const id in PLACES)if(air[id]&&!AQ_SKIP.includes(id)&&!S.R.places.includes(id)){const q=aqOf(air[id].aqi),l=addLabel(String(air[id].aqi),PLACES[id].ll,'aqp num',{g:'a',at:'c',click:()=>{S.tab='now';openPlace(id,true)}});l.el.style.background=q[2];l.el.title=PLACES[id].n+': '+q[1];l.el.setAttribute('aria-label',`${PLACES[id].n}, AQI ${air[id].aqi}, ${q[1]}`)}
+  paintMarkers();if(isPlaces()&&!drive)showRoute();        // badges first, so place names rise clear of them
+}
+
+/* ============ THE ANSWER ============ */
+const liveCache=new Map();
+const fetchLive=R=>{const k=R.query.toLowerCase();if(!liveCache.has(k))liveCache.set(k,liveResearch(R).catch(()=>({items:[],ok:false})).then(L=>{if(!L.ok)liveCache.delete(k);return L}));return liveCache.get(k)};
+/* the first thing to say: personal steps when someone asks for themself, otherwise the guide's answer */
+const leadOf=R=>{const g=R.guide,me=R.intent==='fix'&&/\b(i|me|my|myself|family|children|kids|baby|parents)\b/i.test(R.query),s=g.sol.filter(x=>x[0]===SOON);return me&&s.length?s.slice(0,2).map(x=>x[1]+'. '+x[2]).join(' '):g.a[R.intent]};
+const PART={why:'Why it happens',effect:'What it leads to',fix:'What works'};
+function solutions(g){return[SOON,YEAR,GOV].filter(w=>g.sol.some(s=>s[0]===w)).map(w=>`<h4>${w===GOV?'What government should do':w==='This week'?'What you can do this week':'What to start this year'}</h4>${g.sol.filter(s=>s[0]===w).map(s=>`<div class="it"><h5>${s[1]}</h5><p>${s[2]}</p></div>`).join('')}`).join('')}
+function studies(R){
+  const L=R.live;if(!L)return'<p class="wait" role="status">Searching published studies for your question…</p>';
+  if(!L.items.length)return`<p>${L.ok?'We searched published studies and found none close enough to your question.':'The research databases did not answer. Check your connection and try again.'}</p>${L.ok?'':'<button class="btn sm ghost" id="liveTry">Search again</button>'}`;
+  return L.items.map(i=>`<div class="st"><q>${esc(i.quote.replace(/^["“]|["”]$/g,''))}</q><a href="${/^https:\/\//.test(i.url)?esc(i.url):'#'}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a><small>${i.kind==='wiki'?'Wikipedia':[esc(i.by||''),esc(i.year||'')].filter(Boolean).join(', ')}</small></div>`).join('')+`<p class="fine">Found live in Europe PMC, OpenAlex and Wikipedia, using key words from your question. Each quote is picked automatically, so open the source before you rely on it.</p>`;
+}
+const roadQ=R=>R.trip||R.guide?.id==='roads';
+function paintAnswer(keep){
+  const R=S.R,g=R.guide,el=$('#aScroll'),y=el.scrollTop,rest=['why','effect','fix'].filter(k=>k!==R.intent),first=R.places[0];
+  const head=`<div class="dh"><h2>${g?g.title:'No written guide for this yet'}</h2><blockquote><small>You asked</small>${esc(R.query)}</blockquote></div>`;
+  let b='';
+  if(g){
+    const chain=`<h3>How it happens</h3><ol class="chain">${g.chain.map(c=>`<li>${c}</li>`).join('')}</ol>`,sol=`<h3>Solutions</h3>${solutions(g)}${g.proof?`<div class="here"><h3>Already working in Nepal</h3><p>${g.proof[0]} <a href="${SRC[g.proof[1]][1]}" target="_blank" rel="noopener">Source</a></p></div>`:''}`;
+    const para=k=>`<h3>${PART[k]}</h3><p>${g.a[k]}</p>`;
+    b=`<p class="lead">${leadOf(R)}</p>`;const lead=b,direct=R.trip||/\b(aqi|air quality)\b/i.test(R.query);if(direct)b='';
+    if(roadQ(R)&&S.from!==S.to){const q={from:S.from,to:S.to,t:hour(),...plan(S.from,S.to,hour(),ctx())},s=roadSay(q);b+=`<div class="here"><h3>${NN(S.from)} to ${NN(S.to)}, ${S.src==='replay'?'September 2024 storm':'now'}</h3><p><b style="color:${cssv(s.l)}">${s.head}.</b> ${s.why}${source().id==='dry'?' Live weather has not loaded, so this assumes dry roads.':''}</p><button class="btn sm ghost" id="aRoad">See the route</button></div>`}
+    if(R.topic==='air'&&air?.[first])b+=`<div class="here"><h3>Air in ${PLACES[first].n} right now</h3>${aqBlock(first)}</div>`;
+    else if(R.named.length&&!roadQ(R))b+=`<div class="here"><h3>In ${PLACES[first].n}</h3><p>${placeNote(PLACES[first],R.topic)}</p></div>`;
+    if(direct)b+=lead;
+    b+=R.intent==='fix'?sol+chain+para('why')+para('effect'):rest.filter(k=>k!=='fix').map(k=>k==='why'?para(k)+chain:chain+para(k)).join('')+sol;
+  }else b=`<p class="lead">GREEN NEPAL explains climate and the environment in Nepal. This question did not match any of its guides, so there is no checked answer to show.</p><p>Below is what a live search of published research returned. You can also try one of these:</p><div class="chips">${['springs','smog','landslide','glof'].map(k=>`<button data-ask="${GUIDE[k].title}">${GUIDE[k].title}</button>`).join('')}</div>`;
+  b+=`<h3>What researchers have found</h3><div id="live">${studies(R)}</div>`;
+  if(g)b+=`<h3>See it on the ground</h3><div class="chips">${R.places.map(p=>`<button data-place="${p}">${PLACES[p].n}</button>`).join('')}</div><h3>Related questions</h3><div class="chips">${R.more.map(m=>`<button data-ask="${m.title}">${m.title}</button>`).join('')}</div>`;
+  el.innerHTML=head+`<div class="ans">${b}</div>`;el.scrollTop=keep?y:0;
+  el.querySelectorAll('[data-ask]').forEach(x=>x.onclick=()=>research(x.dataset.ask));
+  el.querySelectorAll('[data-place]').forEach(x=>x.onclick=()=>openPlace(x.dataset.place));
+  const r=el.querySelector('#aRoad');if(r)r.onclick=()=>{if(innerWidth<1240){closeDrawer();openMarg()}else{paintMarg();showRoute();$('#marg').animate?.([{borderColor:'#a8ee90'},{borderColor:'rgba(168,238,144,.16)'}],{duration:1600})}};
+  bindLive(R);
+}
+function bindLive(R){const t=$('#liveTry');if(t)t.onclick=()=>{R.live=null;startLive(R)};}
+function startLive(R){const el=$('#live');if(el&&S.R===R)el.innerHTML=studies(R);fetchLive(R).then(L=>{R.live=L;if(S.R===R&&$('#live')){$('#live').innerHTML=studies(R);bindLive(R)}})}
+function openAnswer(){
+  S.place=null;$$('.lc').forEach(b=>b.setAttribute('aria-pressed',false));labels.forEach(l=>l.el.classList.remove('on'));
+  document.body.classList.remove('marg');document.body.classList.add('drawer','ans');$('#drawer').setAttribute('aria-label','Answer');
+  $('#dScroll').hidden=true;$('#aScroll').hidden=false;paintAnswer();if(!S.R.live)startLive(S.R);aim();
+}
+/* plain-text answer for Share, and HTML for Print */
+function answerText(R){const g=R.guide;if(!g)return[];return['Short answer',leadOf(R),'','How it happens',...g.chain.map((c,i)=>`${i+1}. ${c}`),'','Solutions',...g.sol.map(s=>`- ${s[0]}: ${s[1]}. ${s[2]}`),'',...(g.proof?['Already working in Nepal: '+g.proof[0],'']:[]),...(R.live?.items.length?['Research found for this question (quotes picked automatically)',...R.live.items.map(i=>`- ${i.title}${i.year?' ('+i.year+')':''}: ${i.url}`),'']:[])]}
+function answerHTML(R){const g=R.guide;if(!g)return'';return`<h2>Short answer</h2><p>${leadOf(R)}</p>${['why','effect','fix'].filter(k=>k!==R.intent).map(k=>`<h2>${PART[k]}</h2><p>${g.a[k]}</p>`).join('')}<h2>How it happens</h2><ol>${g.chain.map(c=>`<li>${c}</li>`).join('')}</ol><h2>Solutions</h2><ul>${g.sol.map(s=>`<li><b>${s[1]} (${s[0].toLowerCase()}).</b> ${s[2]}</li>`).join('')}</ul>${g.proof?`<p><b>Already working in Nepal.</b> ${g.proof[0]} ${SRC[g.proof[1]][1]}</p>`:''}${R.live?.items.length?`<h2>Research found for this question</h2><ul class="s">${R.live.items.map(i=>`<li>"${esc(i.quote)}" ${esc(i.title)}${i.year?', '+esc(i.year):''}. ${esc(i.url)}</li>`).join('')}</ul><p class="s">Quotes are picked automatically from abstracts. Open the source before relying on them.</p>`:''}`}
+
 /* ============ APP ============ */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('gn:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('gn:'+k,JSON.stringify(v))}catch{}}};
@@ -752,10 +1109,11 @@ const cssv=i=>HEXR[i];
 
 /* ---------- views ---------- */
 function go(v,push=true){
-  if(v==='places'&&!S.R)setReport(classify('Extreme weather in Nepal'));
+  if(v==='places'&&!S.R)setReport(understand('Extreme weather in Nepal'));
   document.body.dataset.view=v;$$('.view').forEach(e=>e.classList.toggle('on',e.id===v));
   $$('nav button').forEach(b=>b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  if(v!=='places')document.body.classList.remove('drawer','marg');
+  if(v!=='places')document.body.classList.remove('drawer','marg','ans');
+  if(v!=='home')loadAir();
   if(push&&location.hash!=='#'+v)history.pushState(null,'','#'+v);
   if(v==='places'){paintMarg();showRoute()}else stopDrive();
   idle=0;aim();
@@ -808,22 +1166,22 @@ $('#trip').onsubmit=e=>{e.preventDefault();const a=$('#tFrom').value,b=$('#tTo')
 let running=false;
 async function research(query,opt={}){
   if(running)return;running=true;
-  const R=classify(query);
-  if(opt.trip){const d=Object.keys(PLACES).filter(k=>PLACES[k].node===S.to||PLACES[k].node===S.from).sort((a,b)=>(PLACES[b].node===S.to)-(PLACES[a].node===S.to));R.places=[...new Set([...d,...R.places])].slice(0,3)}
-  const steps=[['Parsing topic',()=>R.matched?TOPICS[R.topic].name:'No exact match'],['Identifying causes',()=>TOPICS[R.topic].causes.length+' found'],['Assessing impacts',()=>R.facets.length?'Focus: '+FACET_L[R.facets[0]]:TOPICS[R.topic].impacts.length+' found'],['Matching places',()=>R.places.map(p=>PLACES[p].n.split(',')[0]).join(', ')],['Compiling report',()=>'Ready']];
+  const R=understand(query);fetchLive(R);
+  if(R.towns.length>1&&!opt.trip&&R.guide?.id==='roads'){S.from=R.towns[0];S.to=R.towns[1];R.trip=true}
+  if(opt.trip){R.trip=true;R.guide=GUIDE.roads;R.topic='flood';R.matched=true;const d=Object.keys(PLACES).filter(k=>PLACES[k].node===S.to||PLACES[k].node===S.from).sort((a,b)=>(PLACES[b].node===S.to)-(PLACES[a].node===S.to));R.places=[...new Set([...d,...R.places])].slice(0,3)}
+  const steps=[['Parsing topic',()=>R.guide?TOPICS[R.topic].name:'No matching guide'],['Identifying causes',()=>R.guide?TOPICS[R.topic].causes.length+' found':'None to check'],['Assessing impacts',()=>R.facets.length?'Focus: '+FACET_L[R.facets[0]]:R.guide?TOPICS[R.topic].impacts.length+' found':'None to check'],['Matching places',()=>R.places.map(p=>PLACES[p].n.split(',')[0]).join(', ')],['Compiling report',()=>R.live?.items.length?`${R.live.items.length} of ${R.live.read} sources used`:'Ready']];
   $('#busyQ').textContent=query;$('#busyL').innerHTML=steps.map(s=>`<li>${s[0]}</li>`).join('');$('#busy').hidden=false;
   const li=$$('#busyL li');
-  for(let i=0;i<steps.length;i++){li[i].className='now';await wait(CALM?160:560+i*40);li[i].className='ok';li[i].innerHTML=steps[i][0]+`<b>${esc(steps[i][1]())}</b>`}
+  for(let i=0;i<steps.length;i++){li[i].className='now';await wait(CALM?160:480+i*40);if(i===4)R.live=await Promise.race([fetchLive(R),wait(6000).then(()=>null)]);li[i].className='ok';li[i].innerHTML=steps[i][0]+`<b>${esc(steps[i][1]())}</b>`}
   await wait(CALM?100:420);
   if(R.matched){const d=store.get('topics',[]);if(!d.includes(R.topic))store.set('topics',[...d,R.topic])}
   setReport(R);paintRidge();$('#busy').hidden=true;running=false;
-  if(!opt.trip)S.to=PLACES[R.places[0]].node==='ktm'?'pkr':PLACES[R.places[0]].node,S.from='ktm';
-  document.body.classList.remove('drawer');document.body.classList.toggle('marg',!!opt.trip);go('places');
-  if(opt.trip)$('#marg').scrollTop=0;
+  if(!R.trip)S.to=PLACES[R.places[0]].node==='ktm'?'pkr':PLACES[R.places[0]].node,S.from='ktm';
+  go('places');openAnswer();$('#drawer').focus({preventScroll:true});$('#marg').scrollTop=0;
 }
 function setReport(R){
-  S.R=R;S.place=null;S.tab='causes';S.dT=0;S.quiz=null;uSnow.value=5400;
-  dropLabels('p');R.places.forEach(id=>{const p=PLACES[id];addLabel(`<span>${p.n}</span><i></i>`,p.ll,'mk',{g:'p',id,click:()=>openPlace(id)})});
+  S.R=R;S.place=null;S.tab='causes';S.dT=0;S.quiz=null;S.aq=undefined;uSnow.value=5400;
+  paintAqMap();
   $('#cards').innerHTML=R.places.map(id=>{const p=PLACES[id];return`<button class="lc glass" data-id="${id}" aria-pressed="false"><b>${p.n}</b><small>${p.r}</small></button>`}).join('');
   $$('.lc').forEach(b=>b.onclick=()=>openPlace(b.dataset.id));
   if(relief){const b=TOPICS[R.topic].band;relief.material.uniforms.band.value.set(...b);relief.material.uniforms.bandOn.value=R.topic==='weather'?0:1}
@@ -833,12 +1191,13 @@ function setReport(R){
 const TABS=[['causes','Causes'],['impacts','Impacts'],['past','Past'],['now','Now'],['future','Future'],['act','Act']];
 $('#tabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" id="tab-${k}" data-t="${k}" aria-controls="panel">${n}</button>`).join('');
 $$('#tabs button').forEach((b,i,all)=>{b.onclick=()=>setTab(b.dataset.t);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=all[(i+d+6)%6];n.focus();setTab(n.dataset.t)}}});
-function openPlace(id){
+function openPlace(id,keepTab){
   const p=PLACES[id];S.place=id;
-  document.body.classList.remove('marg');document.body.classList.add('drawer');
+  document.body.classList.remove('marg','ans');document.body.classList.add('drawer');$('#drawer').setAttribute('aria-label','Place report');$('#dScroll').hidden=false;$('#aScroll').hidden=true;
   $$('.lc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));labels.forEach(l=>l.o.id&&l.el.classList.toggle('on',l.o.id===id));
   const R=S.R;
-  $('#dh').innerHTML=`<h2>${p.n}</h2><p>${p.r}, ${p.z.toLocaleString('en')} m</p><blockquote><small>You asked</small>${esc(R.query)}</blockquote>${R.matched?'':`<p style="margin-top:12px">We found no exact match for this question, so here is the closest broad topic: ${TOPICS[R.topic].name}.</p>`}${R.also?`<p style="margin-top:12px">Also related: <button class="link" id="also" style="font-size:15px">${TOPICS[R.also].name}</button></p>`:''}`;
+  $('#dh').innerHTML=`<h2>${p.n}</h2><p>${p.r}, ${p.z.toLocaleString('en')} m</p><blockquote><small>You asked</small>${esc(R.query)}</blockquote><button class="link" id="backA" style="font-size:15px">Read the full answer</button>${R.matched?'':`<p>No guide matches this question, so this report covers a broad topic instead: ${TOPICS[R.topic].name}.</p>`}${R.also?`<p style="margin-top:12px">Also related: <button class="link" id="also" style="font-size:15px">${TOPICS[R.also].name}</button></p>`:''}`;
+  $('#backA').onclick=openAnswer;
   if(R.also)$('#also').onclick=()=>research(TOPICS[R.also].name+' in '+p.n);
   const pic=$('#pic');pic.innerHTML=terrainSVG(p)+`<figcaption>Terrain north of ${p.n}, from elevation data</figcaption>`;
   const im=new Image();im.alt='';im.referrerPolicy='no-referrer';im.onload=()=>{if(S.place!==id||im.naturalWidth<50)return;pic.append(im);requestAnimationFrame(()=>im.classList.add('in'));pic.querySelector('figcaption').textContent='Stock photo tagged "'+p.k.replace(',',', ')+'"';pic.append(pic.querySelector('figcaption'))};im.src='https://loremflickr.com/800/500/'+p.k;
@@ -846,7 +1205,7 @@ function openPlace(id){
   paintMarg();showRoute();focusPlace(p);$('#dScroll').scrollTop=0;setTab(S.tab,true);
 }
 $('#closeD').onclick=closeDrawer;
-function closeDrawer(){document.body.classList.remove('drawer');$$('.lc').forEach(b=>b.setAttribute('aria-pressed',false));labels.forEach(l=>l.el.classList.remove('on'));S.place=null;aim()}
+function closeDrawer(){document.body.classList.remove('drawer','ans');$$('.lc').forEach(b=>b.setAttribute('aria-pressed',false));labels.forEach(l=>l.el.classList.remove('on'));S.place=null;aim()}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&isPlaces()){if(document.body.classList.contains('drawer'))closeDrawer();else if(document.body.classList.contains('marg'))closeMarg()}});
 /* real ridgelines looking north from the place, drawn from the same elevation model as the map */
 function terrainSVG(p){
@@ -869,12 +1228,12 @@ const PANEL={
   el.innerHTML='<p>Loading climate history…</p>';
   climate(S.place).then(d=>{if(S.tab!=='past'||PLACES[S.place]!==p)return;drawPast(el,p,d)})},
  now(el,p,t,R){
-  const q=tripFor(p),s=source(),seg=SEG.filter(x=>x.a===p.node||x.b===p.node),i=seg[0].i,rain=sumTo(s.rain[i],s.now,72),pm=live&&S.src==='live'&&live.pm?live.pm[i]:null,te=s.temp?s.temp[i][s.now]:null;
+  const q=tripFor(p),s=source(),seg=SEG.filter(x=>x.a===p.node||x.b===p.node),i=seg[0].i,rain=sumTo(s.rain[i],s.now,72),aq=S.src==='live'?air?.[S.place]:null,te=s.temp?s.temp[i][s.now]:null;
   const say=roadSay(q);
   el.innerHTML=`<div class="here"><h3>The road from ${NN(q.from)}, ${S.src==='replay'?'September 2024 storm':'right now'}</h3><p><b style="color:${cssv(say.l)}">${say.head}.</b> ${say.why}</p><button class="btn sm ghost" data-road>Open MargSafe</button></div>
-  <div class="tri num"><div><b>${te==null?'–':te+'°C'}</b><span>on the nearest road</span></div><div><b>${s.id==='dry'?'–':Math.round(rain)+' mm'}</b><span>rain in the past 3 days</span></div><div><b>${pm==null?'–':Math.round(pm)}</b><span>PM2.5 (µg/m³)</span></div></div>
+  <div class="tri num"><div><b>${te==null?'–':te+'°C'}</b><span>on the nearest road</span></div><div><b>${s.id==='dry'?'–':Math.round(rain)+' mm'}</b><span>rain in the past 3 days</span></div><div><b>${aq?aq.aqi:'–'}</b><span>US AQI${aq?', '+aqOf(aq.aqi)[1].toLowerCase():''}</span></div></div>${aq?`<h3>Air quality here</h3>${aqBlock(S.place)}<h4 class="mini">PM2.5 over the next 24 hours, µg/m³</h4>${pmBars(aq)}<p class="fine">${AQ_NOTE}</p>`:''}
   ${s.id==='dry'?'<p class="fine">Live weather is not available right now.</p>':''}
-  <h3>Where things stand</h3>${t.now.map(x=>`<p>${x}</p>`).join('')}${sources(t)}`;bindRoad(el)},
+  <h3>Where things stand</h3>${t.now.map(x=>`<p>${x}</p>`).join('')}${sources(t)}`;bindRoad(el);if(aq)bindBars(el,aq)},
  future(el,p,t,R){
   el.innerHTML='<p>Loading the latest temperature…</p>';
   climate(S.place).then(d=>{if(S.tab!=='future'||PLACES[S.place]!==p)return;const base=d.t.at(-1),b0=stormClosures(0);
@@ -945,9 +1304,9 @@ function confetti(){
 }
 
 /* ---------- MargSafe panel ---------- */
-const openMarg=()=>{document.body.classList.remove('drawer');document.body.classList.add('marg');S.place=null;$$('.lc').forEach(b=>b.setAttribute('aria-pressed',false));paintMarg();showRoute();aim()};
+const openMarg=()=>{document.body.classList.remove('drawer','ans');document.body.classList.add('marg');S.place=null;$$('.lc').forEach(b=>b.setAttribute('aria-pressed',false));paintMarg();showRoute();aim()};
 const closeMarg=()=>{document.body.classList.remove('marg');aim()};
-$('#openMarg').onclick=openMarg;$('#recenter').onclick=()=>{aim()};
+$('#openMarg').onclick=openMarg;$('#openAns').onclick=openAnswer;$('#aqBtn').onclick=()=>{S.aq=!aqOn();paintAqMap()};$('#recenter').onclick=()=>{aim()};
 const viaOf=(w,o)=>{const a=roadNames(w.legs),b=o?roadNames(o.legs):[];return a.find(n=>!b.includes(n))||a[0]};
 function roadSay(q){
   if(!q||!q.fast)return{l:0,head:'You are already there',why:'Pick two different towns.'};
@@ -1047,14 +1406,14 @@ function finish(){drive.done=true;const t=drive.trap;if(t&&!drive.told)say(`The 
 /* ---------- share + print ---------- */
 async function reportData(){const id=S.place||S.R.places[0],p=PLACES[id],t=TOPICS[S.R.topic],d=await climate(id),q=tripFor(p),r=roadSay(q);return{id,p,t,d,q,r,avg:d.t.reduce((a,b)=>a+b)/d.t.length,tr:slope(d.y,d.t)*10}}
 $('#share').onclick=async()=>{
-  const{p,t,d,q,r,avg,tr}=await reportData(),R=S.R;
-  const x=[`GREEN NEPAL: ${t.name} in ${p.n}`,`Question: ${R.query}`,'','Why it happens',...rank(t.causes,R).slice(0,3).map(c=>`- ${c.t}: ${c.p}`),'','What it does',...rank(t.impacts,R).slice(0,3).map(c=>`- ${c.t}: ${c.p}`),'',`Temperature: ${d.t.at(-1).toFixed(1)}°C in ${d.y.at(-1)} (${d.y.length}-year average ${avg.toFixed(1)}°C, trend ${tr>=0?'+':''}${tr.toFixed(2)}°C per decade)`,`Road from ${NN(q.from)} (${S.src==='replay'?'September 2024 storm replay':'checked '+stamp(source(),q.t)}): ${r.head}. ${r.why}`,'','What to do',...t.act.map(a=>`- ${a[1]}`),'','MargSafe is a prototype, not an official warning.'].join('\n');
+  const{id,p,t,d,q,r,avg,tr}=await reportData(),R=S.R;
+  const x=[`GREEN NEPAL: ${t.name} in ${p.n}`,`Question: ${R.query}`,'',...answerText(R),'More causes',...rank(t.causes,R).slice(0,3).map(c=>`- ${c.t}: ${c.p}`),'','What it does',...rank(t.impacts,R).slice(0,3).map(c=>`- ${c.t}: ${c.p}`),'',`Temperature: ${d.t.at(-1).toFixed(1)}°C in ${d.y.at(-1)} (${d.y.length}-year average ${avg.toFixed(1)}°C, trend ${tr>=0?'+':''}${tr.toFixed(2)}°C per decade)`,...(air?.[id]?[`Air quality now: US AQI ${air[id].aqi}, ${aqOf(air[id].aqi)[1].toLowerCase()} (modeled)`]:[]),`Road from ${NN(q.from)} (${S.src==='replay'?'September 2024 storm replay':'checked '+stamp(source(),q.t)}): ${r.head}. ${r.why}`,'','What to do',...t.act.map(a=>`- ${a[1]}`),'','MargSafe is a prototype, not an official warning.'].join('\n');
   let ok=false;try{await navigator.clipboard.writeText(x);ok=true}catch{const a=document.createElement('textarea');a.value=x;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{}a.remove()}
   toast(ok?'Summary copied':'Your browser blocked copying. Try Print Report instead.');
 };
 $('#print').onclick=async()=>{
-  const w=open('','_blank');const{p,t,d,q,r,avg,tr}=await reportData(),R=S.R,li=a=>a.map(c=>`<li><b>${c.t}.</b> ${c.p}</li>`).join(''),best=q.safe||r.next?.safe;
-  const h=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${t.name} in ${p.n}</title><style>@page{margin:18mm}body{font:11.5pt/1.5 'DM Sans',system-ui,sans-serif;color:#111;max-width:720px;margin:32px auto;padding:0 20px}h1{font:700 26pt/1.1 'Space Grotesk',system-ui,sans-serif;margin:0 0 6px;letter-spacing:-.03em}h2{font:600 14pt 'Space Grotesk',system-ui,sans-serif;margin:24px 0 6px;border-top:1px solid #bbb;padding-top:12px;break-after:avoid}ul{padding-left:18px;margin:6px 0}li{margin:5px 0;break-inside:avoid}table{border-collapse:collapse;width:100%;font-size:10.5pt}td,th{border-bottom:1px solid #ccc;text-align:left;padding:5px 8px 5px 0}.s{color:#444;font-size:9.5pt}</style></head><body><h1>${t.name} in ${p.n}</h1><p>${p.r}. Question asked: "${esc(R.query)}"</p><p>${placeNote(p,R.topic)}</p><h2>Causes</h2><ul>${li(rank(t.causes,R))}</ul><h2>Impacts</h2><ul>${li(rank(t.impacts,R))}</ul><h2>Past</h2><p>${d.t.at(-1).toFixed(1)}°C in ${d.y.at(-1)}. The ${d.y.length}-year average is ${avg.toFixed(1)}°C, with a trend of ${tr>=0?'+':''}${tr.toFixed(2)}°C per decade.</p><h2>Now</h2>${t.now.map(x=>`<p>${x}</p>`).join('')}<h2>Road from ${NN(q.from)}</h2><p><b>${r.head}.</b> ${r.why} ${S.src==='replay'?'Based on a replay of the September 2024 storm.':''}</p>${best?`<table><tr><th>Section</th><th>Road</th><th>Distance</th><th>Risk</th></tr>${best.legs.map(l=>`<tr><td>${NN(startOf(l))} to ${NN(endOf(l))}</td><td>${l.s.name}</td><td>${l.s.km} km</td><td>${LEVELS[level(l.p)][1]}</td></tr>`).join('')}</table>`:''}<h2>Future</h2><ul>${t.future.map((x,i)=>`<li><b>${i?'+'+i+'°C ('+(d.t.at(-1)+i).toFixed(1)+'°C)':'Today'}.</b> ${x}</li>`).join('')}</ul><h2>Act</h2><ul>${t.act.map(a=>`<li><b>${a[0]}.</b> ${a[1]}</li>`).join('')}</ul>${S.quiz?`<p>Personal exposure: ${S.quiz.label} (${S.quiz.n} of 12).</p>`:''}<h2>Sources</h2><ul class="s">${t.src.map(k=>`<li>${SRC[k][0]}: ${SRC[k][1]}</li>`).join('')}<li>${d.live?'Open-Meteo historical weather':'NASA POWER climate record'}</li><li>Roads: OpenStreetMap contributors</li></ul><p class="s">GREEN NEPAL, ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}. MargSafe is a prototype, not an official warning.</p></body></html>`;
+  const w=open('','_blank');const{id,p,t,d,q,r,avg,tr}=await reportData(),R=S.R,li=a=>a.map(c=>`<li><b>${c.t}.</b> ${c.p}</li>`).join(''),best=q.safe||r.next?.safe;
+  const h=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${t.name} in ${p.n}</title><style>@page{margin:18mm}body{font:11.5pt/1.5 'DM Sans',system-ui,sans-serif;color:#111;max-width:720px;margin:32px auto;padding:0 20px}h1{font:700 26pt/1.1 'Space Grotesk',system-ui,sans-serif;margin:0 0 6px;letter-spacing:-.03em}h2{font:600 14pt 'Space Grotesk',system-ui,sans-serif;margin:24px 0 6px;border-top:1px solid #bbb;padding-top:12px;break-after:avoid}ul{padding-left:18px;margin:6px 0}li{margin:5px 0;break-inside:avoid}table{border-collapse:collapse;width:100%;font-size:10.5pt}td,th{border-bottom:1px solid #ccc;text-align:left;padding:5px 8px 5px 0}.s{color:#444;font-size:9.5pt}</style></head><body><h1>${t.name} in ${p.n}</h1><p>${p.r}. Question asked: "${esc(R.query)}"</p>${answerHTML(R)}<h2>In ${p.n}</h2><p>${placeNote(p,R.topic)}</p><h2>Causes</h2><ul>${li(rank(t.causes,R))}</ul><h2>Impacts</h2><ul>${li(rank(t.impacts,R))}</ul><h2>Past</h2><p>${d.t.at(-1).toFixed(1)}°C in ${d.y.at(-1)}. The ${d.y.length}-year average is ${avg.toFixed(1)}°C, with a trend of ${tr>=0?'+':''}${tr.toFixed(2)}°C per decade.</p><h2>Now</h2>${t.now.map(x=>`<p>${x}</p>`).join('')}${air?.[id]?`<p>Air quality: US AQI ${air[id].aqi}, ${aqOf(air[id].aqi)[1].toLowerCase()} (modeled, ${air[id].time} Nepal time).</p>`:''}<h2>Road from ${NN(q.from)}</h2><p><b>${r.head}.</b> ${r.why} ${S.src==='replay'?'Based on a replay of the September 2024 storm.':''}</p>${best?`<table><tr><th>Section</th><th>Road</th><th>Distance</th><th>Risk</th></tr>${best.legs.map(l=>`<tr><td>${NN(startOf(l))} to ${NN(endOf(l))}</td><td>${l.s.name}</td><td>${l.s.km} km</td><td>${LEVELS[level(l.p)][1]}</td></tr>`).join('')}</table>`:''}<h2>Future</h2><ul>${t.future.map((x,i)=>`<li><b>${i?'+'+i+'°C ('+(d.t.at(-1)+i).toFixed(1)+'°C)':'Today'}.</b> ${x}</li>`).join('')}</ul><h2>Act</h2><ul>${t.act.map(a=>`<li><b>${a[0]}.</b> ${a[1]}</li>`).join('')}</ul>${S.quiz?`<p>Personal exposure: ${S.quiz.label} (${S.quiz.n} of 12).</p>`:''}<h2>Sources</h2><ul class="s">${t.src.map(k=>`<li>${SRC[k][0]}: ${SRC[k][1]}</li>`).join('')}<li>${d.live?'Open-Meteo historical weather':'NASA POWER climate record'}</li><li>Roads: OpenStreetMap contributors</li></ul><p class="s">GREEN NEPAL, ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}. MargSafe is a prototype, not an official warning.</p></body></html>`;
   if(w){w.document.write(h);w.document.close();w.focus();setTimeout(()=>w.print(),350)}
   else{const f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0';document.body.append(f);f.contentDocument.write(h);f.contentDocument.close();setTimeout(()=>{f.contentWindow.print();setTimeout(()=>f.remove(),2000)},350)}
 };
@@ -1062,14 +1421,15 @@ $('#print').onclick=async()=>{
 /* ---------- start ---------- */
 for(let i=0;i<16;i++){const b=document.createElement('b');b.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${-Math.random()*4}s;animation-duration:${3+Math.random()*4}s`;$('#sky').append(b)}
 $('#tFrom').innerHTML=townOpts('ktm');$('#tTo').innerHTML=townOpts('pkr');
-paintStats();paintRidge();
+paintStats();paintRidge();paintAir();
 addLabel('<span>Nepal</span><i></i>',[84.1,28.3],'mk',{g:'n',far:true,click:()=>go('places')});
 addEventListener('resize',resize);
 resize();C.sx=T.sx;C.sy=T.sy;
 const v0=location.hash.slice(1);go(['dashboard','places'].includes(v0)?v0:'home',false);
 if(renderer)buildScene();requestAnimationFrame(frame);
 await loadDEM();if(renderer){buildRelief();if(S.R){const b=TOPICS[S.R.topic].band;relief.material.uniforms.band.value.set(...b);relief.material.uniforms.bandOn.value=S.R.topic==='weather'?0:1}showRoute()}
-loadLive().catch(e=>{console.warn('Live weather unavailable',e);paintStats.off=true}).finally(()=>{paintStats();if(isPlaces()&&!drive){S.hour=null;re()}});
+loadLive().catch(e=>{console.warn('Live weather unavailable',e);paintStats.off=true}).finally(()=>{paintStats();if(isPlaces()&&!drive){S.hour=null;re()}if(document.body.classList.contains('ans'))paintAnswer(true)});
+loadAir();setInterval(()=>document.hidden||loadAir(),6e5);
 </script>
 </body>
 </html>
