@@ -4,7 +4,13 @@
 
 GREEN NEPAL is a website that answers climate questions about Nepal, shows live air quality, and finds the road most likely to stay open. It runs from a single HTML file, with no server and no API key.
 
-Built by team-nova.
+## Team
+**Team Nova** (Team 34)
+
+* Biwan Shrestha
+* Pranish Man Singh Basnyat
+* Samip Panta
+* Swastik Bikram Bista
 
 ## The Problem
 * **Maps choose speed over safety:** Navigation apps send drivers down the shortest road, even when the slope above it is about to fail.
