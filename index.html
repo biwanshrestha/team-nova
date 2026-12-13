@@ -46,7 +46,7 @@ a{color:var(--green)}
 .mk{position:absolute;left:0;top:0;pointer-events:auto;display:flex;flex-direction:column;align-items:center;transition:opacity .25s;will-change:transform;padding:0}
 .mk.off{opacity:0;pointer-events:none;visibility:hidden}
 .mk span{font:600 13px/1 var(--head);background:rgba(6,15,12,.86);border:1px solid var(--line-2);padding:8px 11px;border-radius:9px;white-space:nowrap}
-.mk::after{content:"";width:1.5px;height:24px;background:var(--green)}
+.mk::after{content:"";width:1.5px;height:var(--st,24px);background:var(--green)}
 .mk i{order:3;width:11px;height:11px;border-radius:50%;background:var(--green);border:2px solid var(--bg);box-shadow:0 0 0 2px var(--green)}
 .mk.on{z-index:2}.mk.on span,.mk:hover span{background:var(--green);color:var(--on-green)}
 .tn{position:absolute;left:0;top:0;font:500 12px/1 var(--body);color:#dcebe0;text-shadow:0 0 4px #000,0 0 8px #000,0 1px 2px #000;white-space:nowrap;transition:opacity .25s}
@@ -142,6 +142,7 @@ select{width:100%;height:46px;margin-top:5px;background:#0d1d16;color:var(--ink)
 #busy li b{font-weight:500;color:var(--green);margin-left:auto;text-align:right}
 
 /* places */
+#places::before{content:"";position:absolute;inset:0 0 auto;height:130px;background:linear-gradient(rgba(6,15,12,.88),transparent);pointer-events:none!important}
 #places.on>*{pointer-events:auto}
 #marg{position:absolute;left:clamp(12px,1.6vw,24px);top:calc(var(--top) + var(--st) + 4px);bottom:calc(20px + var(--sb));width:356px;overflow-y:auto;overscroll-behavior:contain;padding:20px;scrollbar-width:thin;scrollbar-color:#2c4a3a transparent}
 .ph{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -203,7 +204,7 @@ body.drawer #places.on #drawer{transform:none;visibility:visible}
 .dh p{color:var(--mute);font-size:15px;margin-top:3px}
 .dh blockquote{margin-top:13px;padding:11px 14px;border-radius:11px;background:var(--glass-2);font-size:15px;line-height:1.45;overflow-wrap:anywhere}
 .dh blockquote small{display:block;color:var(--mute);font-size:13px}
-#tabs{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:repeat(6,1fr);background:#0c1a14;border-bottom:1px solid var(--line);margin-top:12px;padding:0 10px}
+#tabs{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:repeat(6,1fr);background:#0c1a14;border-bottom:1px solid var(--line);margin-top:12px;padding:0 60px 0 10px}
 #tabs button{padding:14px 2px;font-size:14.5px;font-weight:500;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}
 #tabs button:hover{color:var(--ink)}
 #tabs button[aria-selected=true]{color:var(--green);border-color:var(--green);font-weight:600}
@@ -270,8 +271,10 @@ ul.do li::before{content:"";position:absolute;left:2px;top:17px;width:13px;heigh
   #marg{padding-bottom:calc(24px + var(--sb))}
   .foot{padding-bottom:calc(12px + var(--sb))}
   .pic{height:150px}.dh{padding:16px 18px 4px}#panel{padding:18px 18px 26px}
-  #tabs{padding:0 4px}#tabs button{font-size:13.5px}
+  #tabs{padding:0 54px 0 6px}#tabs button{font-size:13.5px}
   select,#ask input{font-size:16px}
+  body.drawer .mk:not(.on) span,body.marg .mk:not(.on) span,body.drawer .tn,body.marg .tn{display:none}
+  body.drawer .mk,body.marg .mk{--st:16px!important}
 }
 @media(max-height:760px) and (min-width:761px){.tc{height:250px}.pic{height:150px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -362,7 +365,7 @@ const LEVELS=[[0,'Open','--r0'],[.2,'Caution','--r1'],[.45,'High risk','--r2'],[
 const level=p=>p>=CLOSED?3:p>=.45?2:p>=.2?1:0;
 const HEXR=['#a8ee90','#f2d05c','#f5914a','#f4615c'];
 /* The 26 Aug 2026 flood destroyed parts of this road. No official reopening found when this was built. */
-const ADVISORY={'tri-syb':'Flood-damaged since 26 August 2026. Treated as closed until officials confirm it is open.'};
+const ADVISORY={'tri-syb':'Flood-damaged since 26 August 2026. Treated as closed until officials confirm it is open'};
 const segId=s=>s.a+'-'+s.b;
 const blocked=new Set();                                           // reported by the traveler
 
@@ -591,7 +594,7 @@ const earthMat=new THREE.ShaderMaterial({uniforms:{map:{value:null},has:{value:0
 void main(){vec3 n=normalize(vN),v=normalize(-vP);vec3 t=has>.5?texture2D(map,vU).rgb:vec3(.02,.07,.06);
  float l=dot(t,vec3(.3,.59,.11));vec3 c=mix(vec3(l)*vec3(.82,1.08,.92),t,.72)*1.35+vec3(0.,.012,.01);
  float d=smoothstep(-.35,.85,dot(n,normalize(vec3(-.45,.5,.75))));c*=mix(.1,1.12,d);
- c*=mix(1.,.3,uNear);float f=pow(1.-max(dot(n,v),0.),3.);c+=vec3(.32,.72,.46)*f*.5*(1.-uNear*.7);gl_FragColor=vec4(c,1.);}`});
+ c=mix(c,vec3(.018,.05,.04)+vec3(l)*vec3(.13,.24,.19)*d,uNear*.94);float f=pow(1.-max(dot(n,v),0.),3.);c+=vec3(.32,.72,.46)*f*.5*(1.-uNear*.7);gl_FragColor=vec4(c,1.);}`});
 const cloudMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uTime,uNear},vertexShader:VS,fragmentShader:NOISE+`uniform float uTime,uNear;varying vec3 vN,vP,vW;
 void main(){vec3 p=vW*3.1;p.y*=1.7;float q=fbm(p+uTime*.004);float c=fbm(p*1.6+q*1.8+vec3(uTime*.006,0.,0.));float a=smoothstep(.5,.76,c)*.62;
  float d=smoothstep(-.3,.8,dot(normalize(vN),normalize(vec3(-.45,.5,.75))));gl_FragColor=vec4(vec3(.86,.96,.9)*mix(.16,1.,d),a*(1.-uNear));}`});
@@ -666,7 +669,7 @@ function free(){                                           // part of the screen
   if(m)return{l:8,r:w-8,t:110,b:dr||mg?h-Math.min(h*.76,680):h-110};
   return{l:w>=1240||mg?404:24,r:dr?w-500:w-24,t:90,b:h-110};
 }
-function nepalAlt(){const f=free(),w=(f.r-f.l)/innerWidth,asp=innerWidth/innerHeight,hh=(f.b-f.t)/innerHeight;return clamp(Math.max(.15/(w*2*FOV*asp),.075/(Math.max(hh,.1)*2*FOV)),.12,1.2)}
+function nepalAlt(){const f=free(),w=(f.r-f.l)/innerWidth,asp=innerWidth/innerHeight,hh=(f.b-f.t)/innerHeight;return clamp(Math.max((innerWidth<=760?.168:.15)/(w*2*FOV*asp),.075/(Math.max(hh,.1)*2*FOV)),.12,1.2)}
 function aim(){
   const f=free();T.sx=(f.l+f.r)/2-innerWidth/2;T.sy=(f.t+f.b)/2-innerHeight/2;
   const v=document.body.dataset.view;
@@ -687,7 +690,7 @@ function placeCam(){
 const ptr=new Map();let pinch=0,idle=0,moved=0;
 const perPx=()=>Math.min(2*C.alt*FOV/innerHeight,.0042)/RAD;
 const pan=(dx,dy,dt)=>{const k=perPx(),lo=-dx*k/Math.max(.35,Math.cos(C.la*RAD)),la=dy*k;C.lo+=lo;C.la=clamp(C.la+la,-82,82);
-  if(dt>0){const a=.35;vel.lo=vel.lo*(1-a)+lo/dt*a;vel.la=vel.la*(1-a)+la/dt*a}T.fly=null};
+  if(dt>0){const a=.35,m=110*Math.min(1,C.alt);vel.lo=clamp(vel.lo*(1-a)+lo/dt*a,-m,m);vel.la=clamp(vel.la*(1-a)+la/dt*a,-m/2,m/2)}T.fly=null};
 const zoomBy=f=>{T.alt=clamp(T.alt*f,.1,5);T.tilt=.5*(1-smooth(.5,1.4,T.alt));idle=0};
 canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,t:e.timeStamp});vel.lo=vel.la=0;pinch=0;moved=0;canvas.classList.add('drag')});
 canvas.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y,dt=Math.max(.004,(e.timeStamp-p.t)/1000);p.x=e.clientX;p.y=e.clientY;p.t=e.timeStamp;idle=0;moved+=Math.abs(dx)+Math.abs(dy);
@@ -706,11 +709,15 @@ function addLabel(html,ll,cls,o={}){const el=document.createElement(o.click?'but
 function dropLabels(g){for(let i=labels.length;i--;)if(labels[i].o.g===g){labels[i].el.remove();labels.splice(i,1)}}
 const tmp=new V3();
 function drawLabels(){
-  const w=innerWidth,h=innerHeight,f=isPlaces()?free():null;
+  const w=innerWidth,h=innerHeight,f=isPlaces()?free():null,taken=[];
+  const hits=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
   for(const l of labels){const{ll,o,el}=l;const r=rise(elev(ll[0],ll[1])*(C.alt<1.5?1:0));const p=o.pos?tmp.copy(o.pos):tmp.copy(unit(ll[0],ll[1],r));
     const front=p.dot(cam.position)>1;p.project(cam);const x=(p.x+1)/2*w,y=(1-p.y)/2*h;
     const ok=front&&(o.far?C.alt>1.1:C.alt<1.1)&&x>-40&&x<w+40&&y>40&&y<h+20&&(!f||(x>f.l-10&&x<f.r+10&&y<f.b+60));
-    el.classList.toggle('off',!ok);if(ok)el.style.transform=o.at==='c'?`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`:o.at==='r'?`translate(${(x+8).toFixed(1)}px,${(y-6).toFixed(1)}px)`:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,calc(-100% + 6px))`}
+    let show=ok;
+    if(ok&&!o.at){const W=(l.w??=el.offsetWidth)/2+3;let st=24;while(st<150&&taken.some(b=>hits([x-W,y-st-36,x+W,y-st-2],b)))st+=9;if(st!==l.st){l.st=st;el.style.setProperty('--st',st+'px')}taken.push([x-W,y-st-36,x+W,y-st-2],[x-9,y-9,x+9,y+9])}
+    else if(ok&&o.at==='r'){const b=[x+6,y-9,x+12+(l.w??=el.offsetWidth),y+9];show=!taken.some(q=>hits(b,q));if(show)taken.push(b)}
+    el.classList.toggle('off',!show);if(ok)el.style.transform=o.at==='c'?`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`:o.at==='r'?`translate(${(x+8).toFixed(1)}px,${(y-6).toFixed(1)}px)`:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,calc(-100% + 6px))`}
 }
 
 /* --- loop --- */
@@ -801,7 +808,9 @@ $('#trip').onsubmit=e=>{e.preventDefault();const a=$('#tFrom').value,b=$('#tTo')
 let running=false;
 async function research(query,opt={}){
   if(running)return;running=true;
-  const R=classify(query),steps=[['Parsing topic',()=>R.matched?TOPICS[R.topic].name:'No exact match'],['Identifying causes',()=>TOPICS[R.topic].causes.length+' found'],['Assessing impacts',()=>R.facets.length?'Focus: '+FACET_L[R.facets[0]]:TOPICS[R.topic].impacts.length+' found'],['Matching places',()=>R.places.map(p=>PLACES[p].n.split(',')[0]).join(', ')],['Compiling report',()=>'Ready']];
+  const R=classify(query);
+  if(opt.trip){const d=Object.keys(PLACES).filter(k=>PLACES[k].node===S.to||PLACES[k].node===S.from).sort((a,b)=>(PLACES[b].node===S.to)-(PLACES[a].node===S.to));R.places=[...new Set([...d,...R.places])].slice(0,3)}
+  const steps=[['Parsing topic',()=>R.matched?TOPICS[R.topic].name:'No exact match'],['Identifying causes',()=>TOPICS[R.topic].causes.length+' found'],['Assessing impacts',()=>R.facets.length?'Focus: '+FACET_L[R.facets[0]]:TOPICS[R.topic].impacts.length+' found'],['Matching places',()=>R.places.map(p=>PLACES[p].n.split(',')[0]).join(', ')],['Compiling report',()=>'Ready']];
   $('#busyQ').textContent=query;$('#busyL').innerHTML=steps.map(s=>`<li>${s[0]}</li>`).join('');$('#busy').hidden=false;
   const li=$$('#busyL li');
   for(let i=0;i<steps.length;i++){li[i].className='now';await wait(CALM?160:560+i*40);li[i].className='ok';li[i].innerHTML=steps[i][0]+`<b>${esc(steps[i][1]())}</b>`}
@@ -944,7 +953,7 @@ function roadSay(q){
   if(!q||!q.fast)return{l:0,head:'You are already there',why:'Pick two different towns.'};
   const f=q.fast,s=q.safe,bad=f.legs.reduce((a,b)=>b.p>a.p?b:a),badName=`${bad.s.name} (${NN(bad.s.a)} to ${NN(bad.s.b)})`;
   if(!s){const n=q.next===undefined?(q.next=nextOpen(q.from,q.to,q.t,ctx())):q.next;
-    return{l:3,next:n,head:n?'Wait until '+stamp(source(),n.t):'Do not travel',why:`Every road we checked closes on the way. Weakest point: ${badName}. ${bad.why}.${n?'':' No safe window shows in the hours ahead.'}`}}
+    return{l:3,next:n,head:n?'Wait until '+stamp(source(),n.t):'Do not travel',why:`${bad.why.startsWith('Flood-damaged')?'There is no open road in.':'Every road we checked closes on the way.'} Weakest point: ${badName}. ${bad.why}.${n||bad.p===1?'':' No safe window shows in the hours ahead.'}`}}
   const same=roadNames(f.legs).join()===roadNames(s.legs).join(),l=level(s.worst),w=s.legs.reduce((a,b)=>b.p>a.p?b:a);
   if(l>=2)return{l,head:'Wait if you can',why:`The safest open road is still high risk on the ${w.s.name}. ${w.why}.`};
   if(same)return{l,head:l?'Go with caution':'Good to go',why:l?`The fastest road is also the safest. Watch the ${w.s.name}: ${w.why.charAt(0).toLowerCase()+w.why.slice(1)}.`:'The fastest road is also the safest, and every section is open.'};
@@ -972,7 +981,7 @@ function paintMarg(){
   <div id="res"><div class="verdict" style="color:${cssv(say.l)}">${say.head}</div><p class="why">${say.why}</p>
   ${q?`${show?row(q.safe?'MargSafe route':'MargSafe route, after waiting',show):''}${same?'':row('Fastest route',q.fast)}
   <div class="key">${LEVELS.map((l,i)=>`<span><i style="background:${cssv(i)}"></i>${l[1]}</span>`).join('')}</div>
-  <div class="acts"><button class="btn sm" id="drv">Drive it</button><button class="btn sm ghost" id="blk" ${drive?'':'hidden'}>Block road ahead</button></div><div id="log" aria-live="polite"></div>
+  <div class="acts"><button class="btn sm" id="drv" ${show?'':'hidden'}>Drive it</button><button class="btn sm ghost" id="blk" ${drive?'':'hidden'}>Block road ahead</button></div><div id="log" aria-live="polite"></div>
   <details ${open?'open':''}><summary>Road by road</summary>${legs.map(l=>`<div class="sgm"><b>${NN(l.dir>0?l.s.a:l.s.b)} to ${NN(l.dir>0?l.s.b:l.s.a)}</b><small>${l.s.name}, ${l.s.km} km. ${LEVELS[level(l.p)][1]}. ${l.why}.</small><button data-b="${segId(l.s)}" aria-pressed="${blocked.has(segId(l.s))}">${blocked.has(segId(l.s))?'Blocked':'Report block'}</button></div>`).join('')}${blocked.size?'<button class="link" id="clr">Clear all reported blocks</button>':''}</details>`:''}</div>
   <p class="fine">A prototype, not an official warning. Scores come from rain, slope and river distance, and cannot see every hazard. Before you travel, check with the Department of Roads, the police or the weather office. Road shapes © OpenStreetMap contributors.</p>`;
   $('#marg').scrollTop=sc;
@@ -1005,9 +1014,9 @@ function startDrive(){
   say(`Left ${NN(q.from)} on the ${w.legs[0].s.name}.`);
   const g=ghost.legs.find(l=>l.p>=CLOSED);drive.trap=g;showRoute(drive.legs);
 }
-function stopDrive(){if(!drive)return;drive=null;dropLabels('car')}
+function stopDrive(){if(!drive)return;(drive.mine||[]).forEach(k=>blocked.delete(k));drive=null;dropLabels('car')}
 const endOf=l=>l.dir>0?l.s.b:l.s.a,startOf=l=>l.dir>0?l.s.a:l.s.b;
-function blockAhead(){if(!drive||drive.done)return;const l=drive.legs[drive.i+1]||drive.legs[drive.i];blocked.add(segId(l.s));say(`Slide reported on the ${l.s.name}, ${NN(startOf(l))} to ${NN(endOf(l))}.`,'bad');recheck()}
+function blockAhead(){if(!drive||drive.done)return;const l=drive.legs[drive.i+1]||drive.legs[drive.i];blocked.add(segId(l.s));(drive.mine??=[]).push(segId(l.s));say(`Slide reported on the ${l.s.name}, ${NN(startOf(l))} to ${NN(endOf(l))}.`,'bad');recheck()}
 function recheck(){
   const d=drive,c={...ctx(),known:d.t},cur=d.legs[d.i];let t=d.t;
   const bad=d.legs.slice(d.i).find((l,k)=>{const rest=k?l.s.h:l.s.h*(1-d.f);const r=risk(l.s,t+rest/2,c);l.p=r.p;l.why=r.why;t+=rest;return r.p>=CLOSED&&!(k===0&&d.f>.8)});
@@ -1028,7 +1037,7 @@ onFrame.push(dt=>{
     if(d.t>=s.n-2||d.waited>60){say(`Stayed safe in ${NN(d.stop)}. The roads ahead are still closed.`,'hot');finish();return}
     if(Math.floor(d.t)!==d.chk){d.chk=Math.floor(d.t);const p=plan(d.stop,d.to,d.t,{...ctx(),known:d.t});if(p&&p.safe){d.legs=p.safe.legs.map(l=>({...l}));d.i=0;d.f=0;d.wait=d.hold=false;say(`Road open again. Left ${NN(d.stop)} after ${hm(Math.round(d.waited))}.`,'good');showRoute(d.legs)}}return}
   d.t+=dt*rate;const l=d.legs[d.i];d.f+=dt*rate/l.s.h;
-  if(d.f>=1){d.f=0;d.i++;const at=endOf(l);if(d.i>=d.legs.length){d.i=d.legs.length;if(at===d.to){say(`Arrived in ${NN(at)}${d.re?` after ${d.re} reroute${d.re>1?'s':''}`:''}.`,'good');d.lab.o.pos.copy(posOn(l.s,l.dir>0?1:0));finish()}else{d.wait=true;d.stop=at;d.waited=0}return}say(`Passed ${NN(at)}.`)}
+  if(d.f>=1){d.f=0;d.i++;const at=endOf(l);if(d.i>=d.legs.length){d.i=d.legs.length;if(at===d.to){say(`Arrived in ${NN(at)}${d.re?` after ${d.re} reroute${d.re>1?'s':''}`:''}.`,'good');d.lab.o.pos.copy(posOn(l.s,l.dir>0?1:0));finish()}else{d.wait=true;d.stop=at;d.waited=0}return}say(l.back?`Back in ${NN(at)}.`:`Passed ${NN(at)}.`)}
   if(d.trap&&!d.told&&d.t>=d.trap.t+d.trap.s.h/2){d.told=1;say(`The fastest route would be stuck now on the ${d.trap.s.name}. ${d.trap.why}.`,'bad')}
   if(Math.floor(d.t)!==d.chk){d.chk=Math.floor(d.t);recheck()}
   const m=d.legs[d.i];if(m&&m.s.pts)d.lab.o.pos.copy(posOn(m.s,m.dir>0?d.f:1-d.f));
