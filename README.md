@@ -28,5 +28,5 @@ Every monsoon, heavy rain triggers landslides and flash floods along Nepal's mai
 * Claude.ai
 
 ## How to Run It
-1. Download or clone the `safeway/` folder.
+1. Download or clone this repository.
 2. Double-click `index.html` to open it in any browser
