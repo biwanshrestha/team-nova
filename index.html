@@ -954,10 +954,10 @@ function understand(query){
 /* ============ LIVE RESEARCH: open databases, no key needed ============ */
 const STOP=new Set('a an the and or of in on at to for from with by as is are was were be been being do does did can could should would will shall may might what why how when where who which that this these those it its they them their there here nepal nepali nepalese we our us you your i my me about into over under more most much many very so than then also between during get gets getting got make makes happen happens happening affect affects affected effect effects impact impacts cause causes caused causing reason reasons solution solutions solve stop prevent reduce fix climate change best way ways people if not no up down out safe'.split(' '));
 const keyTerms=q=>[...new Set(words(q).filter(w=>w.length>2&&!STOP.has(w)))];
-const clean=s=>String(s||'').replace(/<[^>]+>/g,' ').replace(/&lt;[^&]*&gt;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+const clean=s=>String(s||'').replace(/<[^>]+>/g,' ').replace(/&lt;[^&]*&gt;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(+n)).replace(/&(nbsp|thinsp);/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
 const sentences=t=>clean(t).split(/(?<=[a-z0-9)%][.!?])\s+(?=[A-Z])/).filter(s=>s.length>70&&s.length<340&&!/copyright|©|\bthis (paper|study|article) (aims|is structured)|background:|objective/i.test(s));
 const hasStem=(text,t)=>text.includes(t)||(t.length>4&&text.includes(stem(t)));
-async function getJSON(u,ms=7000){const r=await fetch(u,{signal:AbortSignal.timeout(ms)});if(!r.ok)throw new Error(r.status);return r.json()}
+async function getJSON(u,ms=15000){const r=await fetch(u,{signal:AbortSignal.timeout(ms)});if(!r.ok)throw new Error(r.status);return r.json()}
 async function liveResearch(R){
   const own=keyTerms(R.query),base=R.guide?keyTerms(R.guide.keys.slice(0,2).join(' ')):[];if(/climate|warming/i.test(R.query)&&!base.includes('climate'))base.push('climate');
   const terms=own.length?own.slice(0,6):base;if(!terms.length)return{items:[],ok:true};
@@ -968,6 +968,7 @@ async function liveResearch(R){
     epmc(`${terms.slice(0,3).map(field).join(' AND ')} AND ${near}`),
     epmc(`(${terms.map(field).join(' OR ')}) AND ${base.length?`(${base.map(field).join(' OR ')}) AND `:''}${near}`),
     getJSON(`https://api.openalex.org/works?search=${enc([...terms,...(own.length<2?base:[])].slice(0,5).join(' ')+' Nepal')}&filter=has_abstract:true,language:en&per_page=12&select=title,publication_year,doi,id,authorships,abstract_inverted_index`).then(d=>d.results.map(p=>{const a=[];for(const[w,ix]of Object.entries(p.abstract_inverted_index||{}))for(const i of ix)a[i]=w;return{title:clean(p.title),year:p.publication_year,text:a.join(' '),url:p.doi||p.id,by:(p.authorships?.[0]?.author?.display_name||'').split(' ').pop(),kind:'study'}})),
+    getJSON(`https://api.crossref.org/works?query=${enc([...terms,...(own.length<2?base:[])].slice(0,5).join(' ')+' Nepal')}&filter=has-abstract:true&rows=15&select=title,DOI,published,abstract,author`).then(d=>d.message.items.map(p=>({title:clean(p.title?.[0]),year:p.published?.['date-parts']?.[0]?.[0],text:p.abstract,url:'https://doi.org/'+p.DOI,by:p.author?.[0]?.family||'',kind:'study'}))),
     getJSON(`https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${enc(terms.slice(0,4).join(' ')+' Nepal')}&gsrlimit=6&prop=extracts&exintro=1&explaintext=1&exlimit=6&format=json&origin=*`).then(d=>Object.values(d.query?.pages||{}).map(p=>({title:p.title,text:p.extract,url:'https://en.wikipedia.org/?curid='+p.pageid,kind:'wiki'})))];
   const res=await Promise.allSettled(jobs),all=res.flatMap(r=>r.status==='fulfilled'?r.value:[]),seen=new Set(),out=[];
   const topicWords=[...terms,...base];
@@ -978,7 +979,7 @@ async function liveResearch(R){
     const cover=terms.filter(t=>hasStem(full,t)).length;if(cover<Math.min(2,Math.ceil(terms.length*.5)))continue;
     let best=null;
     for(const s of sentences(p.text)){const l=s.toLowerCase();let v=terms.filter(t=>hasStem(l,t)).length*2+base.filter(t=>hasStem(l,t)).length;if(!v)continue;
-      if(/\d/.test(s))v+=.8;if(/\b(aims?|aimed|objectives?|purpose|(was|were) (conducted|collected|studied|developed|selected)|this (study|paper|article) (investigates|examines|assesses|presents|explores|analyzes|analyses)|however, limited|addresses these)\b/.test(l))v-=5;if(/\b(found|finds|show|shows|showed|reveal|result|suggest|increas|decreas|declin|reduc)/.test(l))v+=1.4;
+      if(/\d/.test(s))v+=.8;if(/\b(aims?|aimed|objectives?|purpose|(was|were) (conducted|collected|studied|developed|selected)|this (study|paper|article) (investigates|examines|assesses|presents|explores|analyzes|analyses)|however, limited|addresses these)\b/.test(l))v-=5;if(/\bwe (conducted|interviewed|collected|surveyed|used|aim|investigate|analy[sz]ed|applied|developed)\b|[A-Z][a-z]?\d?[+-]\s*>|\b(cations|anions)\b/i.test(s))v-=5;if(/\b(found|finds|show|shows|showed|reveal|result|suggest|increas|decreas|declin|reduc)/.test(l))v+=1.4;
       if(R.intent==='fix'&&/\b(recommend|should|effective|improv|adapt|manag|restor|mitigat|intervention|strateg)/.test(l))v+=2.2;
       if(R.intent==='effect'&&/\b(impact|affect|loss|risk|vulnerab|mortality|damage)/.test(l))v+=1.6;
       if(R.intent==='why'&&/\b(due to|cause|because|driven|attribut|factor|lead to|result of)/.test(l))v+=1.8;
@@ -987,9 +988,10 @@ async function liveResearch(R){
     out.push({...p,quote:best.s,v:best.v+cover*1.5+terms.filter(t=>hasStem(title,t)).length*2+(/nepal/.test(title)?1.5:0)+(+p.year>2015?.6:0)+(p.kind==='wiki'?-2:0)});
   }
   out.sort((a,b)=>b.v-a.v);const st=out.filter(x=>x.kind==='study').slice(0,4),wk=out.filter(x=>x.kind==='wiki'&&(!R.guide||R.guide.keys.some(k=>k.length>3&&!/road|highway|travel|river/.test(k)&&x.title.toLowerCase().includes(k)))).slice(0,1);
-  return{items:[...st,...wk],read:seen.size,ok:res.some(r=>r.status==='fulfilled')};
+  return{items:[...st,...wk],read:seen.size,ok:st.length>1||res.slice(0,4).filter(r=>r.status==='fulfilled').length>=3};   // 'none found' is only fair if most study databases replied
 }
 
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('gn:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('gn:'+k,JSON.stringify(v))}catch{}}};
 /* ============ LIVE AIR QUALITY ============ */
 const AQ=[
  [50,'Good','#a8ee90','Fine for everyone to be outdoors.'],
@@ -1052,16 +1054,17 @@ function paintAqMap(){
 }
 
 /* ============ THE ANSWER ============ */
-const liveCache=new Map();
-const fetchLive=R=>{const k=R.query.toLowerCase();if(!liveCache.has(k))liveCache.set(k,liveResearch(R).catch(()=>({items:[],ok:false})).then(L=>{if(!L.ok)liveCache.delete(k);return L}));return liveCache.get(k)};
+const liveCache=new Map(Object.entries(store.get('studies',{})).map(([k,v])=>[k,Promise.resolve(v)]));
+const keepLive=(k,L)=>{const o=store.get('studies',{});delete o[k];o[k]=L;const ks=Object.keys(o);while(ks.length>20)delete o[ks.shift()];store.set('studies',o)};
+const fetchLive=R=>{const k=R.query.toLowerCase();if(!liveCache.has(k))liveCache.set(k,liveResearch(R).catch(()=>({items:[],ok:false})).then(L=>{if(!L.ok)liveCache.delete(k);else if(L.items.length)keepLive(k,L);return L}));return liveCache.get(k)};
 /* the first thing to say: personal steps when someone asks for themself, otherwise the guide's answer */
 const leadOf=R=>{const g=R.guide,me=R.intent==='fix'&&/\b(i|me|my|myself|family|children|kids|baby|parents)\b/i.test(R.query),s=g.sol.filter(x=>x[0]===SOON);return me&&s.length?s.slice(0,2).map(x=>x[1]+'. '+x[2]).join(' '):g.a[R.intent]};
 const PART={why:'Why it happens',effect:'What it leads to',fix:'What works'};
 function solutions(g){return[SOON,YEAR,GOV].filter(w=>g.sol.some(s=>s[0]===w)).map(w=>`<h4>${w===GOV?'What government should do':w==='This week'?'What you can do this week':'What to start this year'}</h4>${g.sol.filter(s=>s[0]===w).map(s=>`<div class="it"><h5>${s[1]}</h5><p>${s[2]}</p></div>`).join('')}`).join('')}
 function studies(R){
   const L=R.live;if(!L)return'<p class="wait" role="status">Searching published studies for your question…</p>';
-  if(!L.items.length)return`<p>${L.ok?'We searched published studies and found none close enough to your question.':'The research databases did not answer. Check your connection and try again.'}</p>${L.ok?'':'<button class="btn sm ghost" id="liveTry">Search again</button>'}`;
-  return L.items.map(i=>`<div class="st"><q>${esc(i.quote.replace(/^["“]|["”]$/g,''))}</q><a href="${/^https:\/\//.test(i.url)?esc(i.url):'#'}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a><small>${i.kind==='wiki'?'Wikipedia':[esc(i.by||''),esc(i.year||'')].filter(Boolean).join(', ')}</small></div>`).join('')+`<p class="fine">Found live in Europe PMC, OpenAlex and Wikipedia, using key words from your question. Each quote is picked automatically, so open the source before you rely on it.</p>`;
+  if(!L.items.length)return`<p>${L.ok?'We searched published studies and found none close enough to your question.':'The research databases are slow or not answering right now. The explanation and solutions above do not depend on them.'}</p>${L.ok?'':'<button class="btn sm ghost" id="liveTry">Search again</button>'}`;
+  return L.items.map(i=>`<div class="st"><q>${esc(i.quote.replace(/^["“]|["”]$/g,''))}</q><a href="${/^https:\/\//.test(i.url)?esc(i.url):'#'}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a><small>${i.kind==='wiki'?'Wikipedia':[esc(i.by||''),esc(i.year||'')].filter(Boolean).join(', ')}</small></div>`).join('')+`<p class="fine">Found in Europe PMC, OpenAlex, Crossref and Wikipedia, using key words from your question. Each quote is picked automatically, so open the source before you rely on it.</p>`;
 }
 const roadQ=R=>R.trip||R.guide?.id==='roads';
 function paintAnswer(keep){
@@ -1099,7 +1102,6 @@ function answerHTML(R){const g=R.guide;if(!g)return'';return`<h2>Short answer</h
 
 /* ============ APP ============ */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const store={get(k,d){try{return JSON.parse(localStorage.getItem('gn:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('gn:'+k,JSON.stringify(v))}catch{}}};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const S={R:null,place:null,tab:'causes',dT:0,from:'ktm',to:'pkr',src:'live',hour:null,metric:'t',quiz:null};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)};
@@ -1256,9 +1258,9 @@ const bindRoad=el=>el.querySelectorAll('[data-road]').forEach(b=>b.onclick=()=>{
 const climCache={};
 async function climate(id){
   if(climCache[id])return climCache[id];
-  const p=PLACES[id],last=new Date().getFullYear()-1,key='clim:'+id+':'+last,c=store.get(key);if(c)return climCache[id]=c;
+  const p=PLACES[id],last=new Date().getFullYear()-1,key='clim-era5:'+id+':'+last,c=store.get(key);if(c)return climCache[id]=c;
   try{
-    const r=await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${p.ll[1]}&longitude=${p.ll[0]}&elevation=${p.z}&start_date=${last-14}-01-01&end_date=${last}-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=Asia%2FKathmandu`,{signal:AbortSignal.timeout(15000)});
+    const r=await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${p.ll[1]}&longitude=${p.ll[0]}&elevation=${p.z}&start_date=${last-14}-01-01&end_date=${last}-12-31&daily=temperature_2m_mean,precipitation_sum&models=era5&timezone=Asia%2FKathmandu`,{signal:AbortSignal.timeout(15000)});
     if(!r.ok)throw new Error(r.status);const d=(await r.json()).daily,o={};
     d.time.forEach((t,i)=>{const y=t.slice(0,4),q=o[y]??={t:0,n:0,p:0};if(d.temperature_2m_mean[i]!=null){q.t+=d.temperature_2m_mean[i];q.n++}q.p+=d.precipitation_sum[i]||0});
     const y=Object.keys(o).filter(k=>o[k].n>350);if(y.length<8)throw new Error('short');
@@ -1278,7 +1280,7 @@ function drawPast(el,p,d){
   el.innerHTML=`<h3>${T1?'Average temperature':'Yearly rainfall'} in ${p.n}</h3><div class="seg" style="margin:0"><button aria-pressed="${T1}" data-m="t">Temperature</button><button aria-pressed="${!T1}" data-m="p">Rainfall</button></div>
   <div class="tri num"><div><b>${fx(v.at(-1))}${u}</b><span>latest, ${d.y.at(-1)}</span></div><div><b>${fx(avg)}${u}</b><span>${d.y.length}-year average</span></div><div><b>${tr>=0?'+':'−'}${T1?Math.abs(tr).toFixed(2):Math.abs(Math.round(tr))}${u}</b><span>trend per decade</span></div></div>
   <div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${T1?'Temperature':'Rainfall'} by year, ${d.y[0]} to ${d.y.at(-1)}">${grid}<line x1="${l}" x2="${W-r}" y1="${Y(avg)}" y2="${Y(avg)}" stroke="#9db3a5" stroke-dasharray="4 5"/><path d="${path} L${X(v.length-1)},${H-b} L${X(0)},${H-b}Z" fill="#a8ee90" fill-opacity=".09"/><path d="${path}" fill="none" stroke="#a8ee90" stroke-width="2.4" stroke-linecap="round"/>${d.y.map((y,i)=>i%Math.ceil(v.length/5)===0?`<text x="${X(i)}" y="${H-6}" text-anchor="middle">${y}</text>`:'').join('')}<line id="cx" y1="${t}" y2="${H-b}" stroke="#eaf5ec" stroke-opacity="0"/><circle id="cd" r="5" fill="#a8ee90" stroke="#0b1913" stroke-width="2.5" cx="${X(v.length-1)}" cy="${Y(v.at(-1))}"/></svg><div class="tip"></div></div>
-  <p class="fine">Dashed line: average. ${d.live?'Source: Open-Meteo historical weather (reanalysis), yearly means.':'The live archive did not answer, so this shows a saved NASA POWER record adjusted to the town\'s altitude.'} Reanalysis covers wide grid cells, so steep valleys can differ from local stations. Fifteen years is also short for judging a climate trend.</p>
+  <p class="fine">Dashed line: average. ${d.live?'Source: ERA5 reanalysis through Open-Meteo, yearly means.':'The live archive did not answer, so this shows a saved NASA POWER record adjusted to the town\'s altitude.'} Reanalysis covers wide grid cells, so steep valleys can differ from local stations. Fifteen years is also short for judging a climate trend.</p>
   <details><summary>Show as a table</summary><table><tr><th>Year</th><th>${T1?'Average °C':'Rain, mm'}</th></tr>${d.y.map((y,i)=>`<tr><td>${y}</td><td class="num">${fx(v[i])}</td></tr>`).join('')}</table></details>`;
   el.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>{S.metric=x.dataset.m;drawPast(el,p,d)});
   const c=el.querySelector('.chart'),tip=c.querySelector('.tip'),svg=c.querySelector('svg');
@@ -1378,7 +1380,7 @@ const endOf=l=>l.dir>0?l.s.b:l.s.a,startOf=l=>l.dir>0?l.s.a:l.s.b;
 function blockAhead(){if(!drive||drive.done)return;const l=drive.legs[drive.i+1]||drive.legs[drive.i];blocked.add(segId(l.s));(drive.mine??=[]).push(segId(l.s));say(`Slide reported on the ${l.s.name}, ${NN(startOf(l))} to ${NN(endOf(l))}.`,'bad');recheck()}
 function recheck(){
   const d=drive,c={...ctx(),known:d.t},cur=d.legs[d.i];let t=d.t;
-  const bad=d.legs.slice(d.i).find((l,k)=>{const rest=k?l.s.h:l.s.h*(1-d.f);const r=risk(l.s,t+rest/2,c);l.p=r.p;l.why=r.why;t+=rest;return r.p>=CLOSED&&!(k===0&&d.f>.8)});
+  const bad=d.legs.slice(d.i).find((l,k)=>{const rest=k?l.s.h:l.s.h*(1-d.f);const r=risk(l.s,t+rest/2,c);l.p=r.p;l.why=r.why;t+=rest;return r.p>=CLOSED&&!(k===0&&(d.f>.8||cur.back))});
   if(!bad){showRoute(d.legs.slice(d.i));return}
   let from;
   if(bad===cur&&(d.f>0||d.wait)){if(d.f>0){d.legs[d.i]={...cur,dir:-cur.dir,back:true};d.f=1-d.f;from=startOf(cur);say(`The ${cur.s.name} is closing ahead. Turned back to ${NN(from)}.`,'bad')}else from=startOf(cur)}
